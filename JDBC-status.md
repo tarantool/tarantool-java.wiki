@@ -9,23 +9,23 @@ Blob              | No           | N/A      | Not blocked
 CallableStatement | No           | N/A      | Not blocked
 Clob              | No           | N/A      | Blocked by tarantool (no issue) (applicable?)
 Connection        | Partial 7/50 | Partial  | See below
-DatabaseMetaData  |              |          |   
-Driver            |              |          |   
-DriverAction      |              |          |   
+DatabaseMetaData  |              |          |
+Driver            |              |          |
+DriverAction      |              |          |
 NClob             | No           | N/A      | Blocked by tarantool (no issue) (applicable?)
-ParameterMetaData |              |          |   
-PreparedStatement |              |          |   
-Ref               |              |          |   
-ResultSet         |              |          |   
-ResultSetMetaData |              |          |   
-RowId             |              |          |   
-Savepoint         |              |          |   
-SQLData           |              |          |   
-SQLInput          |              |          |   
-SQLOutput         |              |          |   
+ParameterMetaData |              |          |
+PreparedStatement |              |          |
+Ref               |              |          |
+ResultSet         |              |          |
+ResultSetMetaData |              |          |
+RowId             |              |          |
+Savepoint         |              |          |
+SQLData           |              |          |
+SQLInput          |              |          |
+SQLOutput         |              |          |
 SQLType           | No           | N/A      | Not blocked
 SQLXML            | No           | N/A      | Blocked by tarantool (no issue) (applicable?)
-Statement         |              |          |   
+Statement         |              |          |
 Struct            | No           | N/A      | Blocked by tarantool (no issue)
 Wrapper           | No           | N/A      | Not blocked
 
@@ -33,9 +33,9 @@ interface java.sql.Connection;
 
 Method                  | Supported?  | Covered? | Details
 ------                  | ----------- | -------- | ----
-abort                   | No          | N/A      |   
+abort                   | No          | N/A      |
 clearWarnings           | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-close                   | Yes         | Yes      |   
+close                   | Yes         | Yes      |
 commit                  | No          | N/A      | Not blocked
 createArrayOf           | No          | N/A      | Blocked by [#2237][#2237]
 createBlob              | No          | N/A      | Not blocked
@@ -45,16 +45,16 @@ createSQLXML            | No          | N/A      | Blocked by tarantool (no issu
 createStatement         | Partial 1/3 | 1/3      | Possibly blocked by tarantool (no issue) (applicable?) (resultSetType, resultSetConcurrency, resultSetHoldability)
 createStruct            | No          | N/A      | Blocked by tarantool (no issue)
 getAutoCommit           | No / Dumb   | No       | Not blocked
-getCatalog              | Yes / Dumb  | No       |   
+getCatalog              | Yes / Dumb  | No       |
 getClientInfo           | No 0/2      | N/A      | Not blocked
 getHoldability          | No          | N/A      | Possibly blocked by tarantool (no issue) (applicable?)
-getMetaData             | Yes         | Yes      |   
+getMetaData             | Yes         | Yes      |
 getNetworkTimeout       | No          | N/A      | Not blocked
 getSchema               | Dumb        | No       | Blocked by tarantool (INFORMATION_SCHEMA is not supported)
 getTransactionIsolation | Dumb        | No       | Not blocked (TRANSACTION_NONE is not correct, we support transactions)
 getTypeMap              | No          | N/A      | Not blocked
 getWarnings             | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-isClosed                | Yes         | Yes      |   
+isClosed                | Yes         | Yes      |
 isReadOnly              | No / Dumb   | No       | Not blocked
 isValid                 | No / Dumb   | No       | Not blocked
 nativeSQL               | No          | N/A      | Not blocked
