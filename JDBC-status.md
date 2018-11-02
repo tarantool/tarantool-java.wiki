@@ -2,80 +2,92 @@
 
 package java.sql;
 
-Interface         | Supported?   | Covered? | Details
------------------ | ------------ | -------- | -------------------------
-Array             | No           | N/A      | Blocked by [#2237][#2237]
-Blob              | No           | N/A      | Not blocked
-CallableStatement | No           | N/A      | Not blocked
-Clob              | No           | N/A      | Blocked by tarantool (no issue) (applicable?)
-Connection        | Partial 7/50 | Partial  | See below
-DatabaseMetaData  |              |          |
-Driver            |              |          |
-DriverAction      |              |          |
-NClob             | No           | N/A      | Blocked by tarantool (no issue) (applicable?)
-ParameterMetaData |              |          |
-PreparedStatement |              |          |
-Ref               |              |          |
-ResultSet         |              |          |
-ResultSetMetaData |              |          |
-RowId             |              |          |
-Savepoint         |              |          |
-SQLData           |              |          |
-SQLInput          |              |          |
-SQLOutput         |              |          |
-SQLType           | No           | N/A      | Not blocked
-SQLXML            | No           | N/A      | Blocked by tarantool (no issue) (applicable?)
-Statement         |              |          |
-Struct            | No           | N/A      | Blocked by tarantool (no issue)
-Wrapper           | No           | N/A      | Not blocked
+Interface         | Required? | Supported?            | Covered?             | Details
+----------------- | --------- | --------------------- | -------------------- | -------
+Array             | No        | No                    | No                   | #65; blocked
+Blob              | No        | No                    | No                   | #67
+CallableStatement | No        | No                    | No                   | #64
+Clob              | No        | No                    | No                   | #66; blocked
+Connection        | 35/55     | 13/35 + 0/20 optional | 5/35 + 0/20 optional |
+DatabaseMetaData  |           |                       |                      |
+Driver            |           |                       |                      |
+DriverAction      |           |                       |                      |
+NClob             | No        | No                    | No                   | #68; blocked
+ParameterMetaData |           |                       |                      |
+PreparedStatement |           |                       |                      |
+Ref               |           |                       |                      |
+ResultSet         |           |                       |                      |
+ResultSetMetaData |           |                       |                      |
+RowId             |           |                       |                      |
+Savepoint         |           |                       |                      |
+SQLData           |           |                       |                      |
+SQLInput          |           |                       |                      |
+SQLOutput         |           |                       |                      |
+SQLType           | N/A       | N/A                   | N/A                  |
+SQLXML            | No        | No                    | No                   | #69; blocked
+Statement         |           |                       |                      |
+Struct            | No        | No                    | No                   | #70; blocked
+Wrapper           | Yes       | No                    | No                   | #73
 
 interface java.sql.Connection;
 
-Method                  | Supported?  | Covered? | Details
-------                  | ----------- | -------- | ----
-abort                   | No          | N/A      |
-clearWarnings           | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-close                   | Yes         | Yes      |
-commit                  | No          | N/A      | Not blocked
-createArrayOf           | No          | N/A      | Blocked by [#2237][#2237]
-createBlob              | No          | N/A      | Not blocked
-createClob              | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-createNClob             | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-createSQLXML            | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-createStatement         | Partial 1/3 | 1/3      | Possibly blocked by tarantool (no issue) (applicable?) (resultSetType, resultSetConcurrency, resultSetHoldability)
-createStruct            | No          | N/A      | Blocked by tarantool (no issue)
-getAutoCommit           | No / Dumb   | No       | Not blocked
-getCatalog              | Yes / Dumb  | No       |
-getClientInfo           | No 0/2      | N/A      | Not blocked
-getHoldability          | No          | N/A      | Possibly blocked by tarantool (no issue) (applicable?)
-getMetaData             | Yes         | Yes      |
-getNetworkTimeout       | No          | N/A      | Not blocked
-getSchema               | Dumb        | No       | Blocked by tarantool (INFORMATION_SCHEMA is not supported)
-getTransactionIsolation | Dumb        | No       | Not blocked (TRANSACTION_NONE is not correct, we support transactions)
-getTypeMap              | No          | N/A      | Not blocked
-getWarnings             | No          | N/A      | Blocked by tarantool (no issue) (applicable?)
-isClosed                | Yes         | Yes      |
-isReadOnly              | No / Dumb   | No       | Not blocked
-isValid                 | No / Dumb   | No       | Not blocked
-nativeSQL               | No          | N/A      | Not blocked
-prepareCall             | No 0/3      | N/A      | Not blocked
-prepareStatement        | 1/6         | 1/6      | Possibly blocked by tarantool (no issue)
-releaseSavepoint        | No          | N/A      | Not blocked
-rollback                | No 0/2      | N/A      | Not blocked
-setAutoCommit           | No / Dumb   | No       | Not blocked
-setCatalog              | Yes / Dumb  | No       |
-setClientInfo           | No 0/2      | N/A      | Not blocked
-setHoldability          | No          | N/A      | Possibly blocked by tarantool (no issue) (applicable?)
-setNetworkTimeout       | No          | N/A      | Not blocked
-setReadOnly             | No / Dumb   | N/A      | Not blocked (should we forbid DML when it is enabled?)
-setSavepoint            | No 0/2      | N/A      | Not blocked
-setSchema               | No / Dumb   | No       | Blocked by tarantool (INFORMATION_SCHEMA is not supported)
-setTransactionIsolation | No / Dumb   | No       | Not blocked (TRANSACTION_NONE cannot be used because it specifies that transactions are not supported)
-setTypeMap              | No          | N/A      | Not blocked
-isWrapperFor            | No          | N/A      | Not blocked
-unwrap                  | No          | N/A      | Not blocked
-
-[#2237]: https://github.com/tarantool/tarantool/issues/2237
+Method                                                | Required? | Supported? | Covered? | Details
+----------------------------------------------------- | --------- | ---------- | -------- | -------
+abort                                                 | Yes       | No         | No       | #71
+clearWarnings                                         | Yes       | Yes        | No       | dumb, but enough
+close                                                 | Yes       | Yes        | Yes      |
+commit                                                | Yes       | No         | No       | #63; blocked
+createArrayOf                                         | No        | No         | No       | #65; blocked
+createBlob                                            | No        | No         | No       | #67
+createClob                                            | No        | No         | No       | #66; blocked
+createNClob                                           | No        | No         | No       | #68; blocked
+createSQLXML                                          | No        | No         | No       | #69; blocked
+createStatement                                       | Yes       | Yes        | Yes      |
+createStatement(type, concurrency)                    | Yes       | No         | No       | #85, #86
+createStatement(type, concurrency, holdability)       | Yes       | No         | No       | #85, #86, #87
+createStruct                                          | No        | No         | No       | #70; blocked
+getAutoCommit                                         | Yes       | No         | No       | #63; blocked
+getCatalog                                            | Yes       | Yes        | No       | dumb, but enough
+getClientInfo                                         | Yes       | No         | No       | #74
+getClientInfo(name)                                   | Yes       | No         | No       | #74
+getHoldability                                        | Yes       | No         | No       | #87
+getMetaData                                           | Yes       | Yes        | Yes      |
+getNetworkTimeout                                     | No        | No         | No       |
+getSchema                                             | Yes       | Yes        | No       | dumb, but enough
+getTransactionIsolation                               | Yes       | No         | No       | #63; blocked
+getTypeMap                                            | No        | No         | No       |
+getWarnings                                           | Yes       | Yes        | No       | dumb, but enough
+isClosed                                              | Yes       | Yes        | Yes      |
+isReadOnly                                            | Yes       | Yes        | No       | dumb, but enough
+isValid                                               | Yes       | No         | No       | #75
+nativeSQL                                             | Yes       | No         | No       | #76
+prepareCall(sql)                                      | No        | No         | No       |
+prepareCall(sql, type, concurrency)                   | No        | No         | No       | #85, #86
+prepareCall(sql, type, concurrency, holdability)      | No        | No         | No       | #85, #86, #87
+prepareStatement(sql)                                 | Yes       | Yes        | Yes      |
+prepareStatement(sql, NO_GENERATED_KEYS)              | Yes       | No         | No       | #78
+prepareStatement(sql, RETURN_GENERATED_KEYS)          | No        | No         | No       | #77; blocked
+prepareStatement(sql, columnIndexes)                  | No        | No         | No       | #77; blocked
+prepareStatement(sql, type, concurrency)              | Yes       | No         | No       | #85, #86
+prepareStatement(sql, type, concurrency, holdability) | Yes       | No         | No       | #85, #86, #87
+prepareStatement(sql, columnNames)                    | No        | No         | No       | #77; blocked
+releaseSavepoint                                      | No        | No         | No       |
+rollback                                              | Yes       | No         | No       | #63; blocked
+rollback(savepoint)                                   | No        | No         | No       |
+setAutoCommit                                         | Yes       | No         | No       | #63; blocked
+setCatalog                                            | Yes       | Yes        | No       | dumb, but enough
+setClientInfo(properties)                             | Yes       | No         | No       | #74
+setClientInfo(name, value)                            | Yes       | No         | No       | #74
+setHoldability                                        | Yes       | No         | No       | #87
+setNetworkTimeout                                     | No        | No         | No       |
+setReadOnly                                           | Yes       | Yes        | No       | dumb, but enough
+setSavepoint                                          | No        | No         | No       |
+setSavepoint(name)                                    | No        | No         | No       |
+setSchema                                             | Yes       | Yes        | No       | dumb, but enough
+setTransactionIsolation                               | Yes       | No         | No       | #63; blocked
+setTypeMap                                            | No        | No         | No       |
+isWrapperFor                                          | Yes       | No         | No       | #73
+unwrap                                                | Yes       | No         | No       | #73
 
 ## Links
 
