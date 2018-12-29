@@ -182,8 +182,6 @@ scalar           | all above, bin 8/16/32, bool                          | all a
 
 ## Links
 
-* [API][api].
-* [Branch][branch].
+* [JDBC API][jdbc_api].
 
-[api]: https://docs.oracle.com/javase/8/docs/api/java/sql/package-summary.html
-[branch]: https://github.com/tarantool/tarantool-java/tree/connector-1.8.jdbc
+[jdbc_api]: https://docs.oracle.com/javase/8/docs/api/java/sql/package-summary.html
