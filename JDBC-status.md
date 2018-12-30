@@ -138,7 +138,7 @@ TIMESTAMP     | Types.TIMESTAMP | java.sql.Timestamp | No         | blocked by [
 CHAR(N)       | Types.CHAR      | String             | No         |
 VARCHAR(N)    | Types.VARCHAR   | String             | No         |
 TEXT          | Types.VARCHAR   | String             | No         |
-BLOB          | Types.VARBINARY | byte[]             | No         |
+BLOB          | Types.VARBINARY | byte[]             | No         | blocked by [#3650][#3650], tracked by [#45][j#45]
 
 Mapping from Tarantool/SQL types into [Tarantool native types][native_types]
 (space format / index format) and additional Tarantool/SQL constraints (for reference):
@@ -165,7 +165,7 @@ DATETIME      | number           | broken at all (blocked by [#3694][#3694])
 CHAR(N)       | string           | native string (of any length)
 VARCHAR(N)    | string           | native string (of any length)
 TEXT          | string           | native string (of any length)
-BLOB          | scalar           | native scalar
+BLOB          | scalar           | native scalar (blocked by [#3650][#3650], tracked by [#45][j#45])
 
 Tarantool native types, msgpack and Lua types (for reference):
 
@@ -179,6 +179,8 @@ scalar           | all above, bin 8/16/32, bool                          | all a
 [native_types]: https://tarantool.io/en/doc/2.1/book/box/data_model/#indexed-field-types
 [static_types]: https://github.com/tarantool/tarantool/issues?q=is%3Aissue+is%3Aopen+label%3A%22sql+static+types%22
 [#3694]: https://github.com/tarantool/tarantool/issues/3694
+[#3650]: https://github.com/tarantool/tarantool/issues/3650
+[j#45]: https://github.com/tarantool/tarantool-java/issues/45
 
 ## Links
 
