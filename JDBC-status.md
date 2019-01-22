@@ -54,7 +54,7 @@ getHoldability                                        | Yes       | No         |
 getMetaData                                           | Yes       | Yes        | Yes      |
 getNetworkTimeout                                     | No        | No         | No       |
 getSchema                                             | Yes       | Yes        | No       | dumb, but enough
-getTransactionIsolation                               | Yes       | No         | No       | [#63][#63]; blocked
+getTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
 getTypeMap                                            | No        | No         | No       |
 getWarnings                                           | Yes       | Yes        | No       | dumb, but enough
 isClosed                                              | Yes       | Yes        | Yes      |
@@ -84,7 +84,7 @@ setReadOnly                                           | Yes       | Yes        |
 setSavepoint                                          | No        | No         | No       |
 setSavepoint(name)                                    | No        | No         | No       |
 setSchema                                             | Yes       | Yes        | No       | dumb, but enough
-setTransactionIsolation                               | Yes       | No         | No       | [#63][#63]; blocked
+setTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
 setTypeMap                                            | No        | No         | No       |
 isWrapperFor                                          | Yes       | No         | No       | [#73][#73]
 unwrap                                                | Yes       | No         | No       | [#73][#73]
@@ -107,6 +107,7 @@ unwrap                                                | Yes       | No         |
 [#85]: https://github.com/tarantool/tarantool-java/issues/85
 [#86]: https://github.com/tarantool/tarantool-java/issues/86
 [#87]: https://github.com/tarantool/tarantool-java/issues/87
+[#103]: https://github.com/tarantool/tarantool-java/issues/103
 
 ## Data model
 
