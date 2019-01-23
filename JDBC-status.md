@@ -8,7 +8,7 @@ Array             | No        | No                    | No                   | [
 Blob              | No        | No                    | No                   | [#67][#67]
 CallableStatement | No        | No                    | No                   | [#64][#64]
 Clob              | No        | No                    | No                   | [#66][#66]; blocked
-Connection        | 35/55     | 13/35 + 0/20 optional | 5/35 + 0/20 optional |
+Connection        | 35/55     | 13/35 + 2/20 optional | 5/35 + 2/20 optional |
 DatabaseMetaData  |           |                       |                      |
 Driver            |           |                       |                      |
 DriverAction      |           |                       |                      |
@@ -52,7 +52,7 @@ getClientInfo                                         | Yes       | No         |
 getClientInfo(name)                                   | Yes       | No         | No       | [#74][#74]
 getHoldability                                        | Yes       | No         | No       | [#87][#87]
 getMetaData                                           | Yes       | Yes        | Yes      |
-getNetworkTimeout                                     | No        | No         | No       |
+getNetworkTimeout                                     | No        | Yes        | Yes      |
 getSchema                                             | Yes       | Yes        | No       | dumb, but enough
 getTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
 getTypeMap                                            | No        | No         | No       |
@@ -79,7 +79,7 @@ setCatalog                                            | Yes       | Yes        |
 setClientInfo(properties)                             | Yes       | No         | No       | [#74][#74]
 setClientInfo(name, value)                            | Yes       | No         | No       | [#74][#74]
 setHoldability                                        | Yes       | No         | No       | [#87][#87]
-setNetworkTimeout                                     | No        | No         | No       |
+setNetworkTimeout                                     | No        | Yes        | Yes      |
 setReadOnly                                           | Yes       | Yes        | No       | dumb, but enough
 setSavepoint                                          | No        | No         | No       |
 setSavepoint(name)                                    | No        | No         | No       |
