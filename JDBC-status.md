@@ -4,15 +4,11 @@ package java.sql;
 
 Interface         | Required? | Supported?            | Covered?             | Details
 ----------------- | --------- | --------------------- | -------------------- | -------
-Array             | No        | No                    | No                   | [#65][#65]; blocked
-Blob              | No        | No                    | No                   | [#67][#67]
-CallableStatement | No        | No                    | No                   | [#64][#64]
-Clob              | No        | No                    | No                   | [#66][#66]; blocked
 Connection        | 35/55     | 13/35 + 2/20 optional | 5/35 + 2/20 optional |
 DatabaseMetaData  | 176/176   | 44/176                | 3/176                |
+Wrapper           | Yes       | No                    | No                   | [#73][#73]
 Driver            |           |                       |                      |
 DriverAction      |           |                       |                      |
-NClob             | No        | No                    | No                   | [#68][#68]; blocked
 ParameterMetaData |           |                       |                      |
 PreparedStatement |           |                       |                      |
 Ref               |           |                       |                      |
@@ -23,11 +19,15 @@ Savepoint         |           |                       |                      |
 SQLData           |           |                       |                      |
 SQLInput          |           |                       |                      |
 SQLOutput         |           |                       |                      |
+Statement         |           |                       |                      |
+Array             | No        | No                    | No                   | [#65][#65]; blocked
+Blob              | No        | No                    | No                   | [#67][#67]
+CallableStatement | No        | No                    | No                   | [#64][#64]
+Clob              | No        | No                    | No                   | [#66][#66]; blocked
+NClob             | No        | No                    | No                   | [#68][#68]; blocked
 SQLType           | N/A       | N/A                   | N/A                  |
 SQLXML            | No        | No                    | No                   | [#69][#69]; blocked
-Statement         |           |                       |                      |
 Struct            | No        | No                    | No                   | [#70][#70]; blocked
-Wrapper           | Yes       | No                    | No                   | [#73][#73]
 
 interface java.sql.Connection;
 
@@ -37,57 +37,57 @@ abort                                                 | Yes       | No         |
 clearWarnings                                         | Yes       | Yes        | No       | dumb, but enough
 close                                                 | Yes       | Yes        | Yes      |
 commit                                                | Yes       | No         | No       | [#63][#63]; blocked
-createArrayOf                                         | No        | No         | No       | [#65][#65]; blocked
-createBlob                                            | No        | No         | No       | [#67][#67]
-createClob                                            | No        | No         | No       | [#66][#66]; blocked
-createNClob                                           | No        | No         | No       | [#68][#68]; blocked
-createSQLXML                                          | No        | No         | No       | [#69][#69]; blocked
 createStatement                                       | Yes       | Yes        | Yes      |
 createStatement(type, concurrency)                    | Yes       | No         | No       | [#85][#85], [#86][#86]
 createStatement(type, concurrency, holdability)       | Yes       | No         | No       | [#85][#85], [#86][#86], [#87][#87]
-createStruct                                          | No        | No         | No       | [#70][#70]; blocked
 getAutoCommit                                         | Yes       | No         | No       | [#63][#63]; blocked
 getCatalog                                            | Yes       | Yes        | No       | dumb, but enough
 getClientInfo                                         | Yes       | No         | No       | [#74][#74]
 getClientInfo(name)                                   | Yes       | No         | No       | [#74][#74]
 getHoldability                                        | Yes       | No         | No       | [#87][#87]
 getMetaData                                           | Yes       | Yes        | Yes      |
-getNetworkTimeout                                     | No        | Yes        | Yes      |
 getSchema                                             | Yes       | Yes        | No       | dumb, but enough
 getTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
-getTypeMap                                            | No        | No         | No       |
 getWarnings                                           | Yes       | Yes        | No       | dumb, but enough
 isClosed                                              | Yes       | Yes        | Yes      |
 isReadOnly                                            | Yes       | Yes        | No       | dumb, but enough
 isValid                                               | Yes       | No         | No       | [#75][#75]
 nativeSQL                                             | Yes       | No         | No       | [#76][#76]
-prepareCall(sql)                                      | No        | No         | No       |
-prepareCall(sql, type, concurrency)                   | No        | No         | No       | [#85][#85], [#86][#86]
-prepareCall(sql, type, concurrency, holdability)      | No        | No         | No       | [#85][#85], [#86][#86], [#87][#87]
 prepareStatement(sql)                                 | Yes       | Yes        | Yes      |
 prepareStatement(sql, NO_GENERATED_KEYS)              | Yes       | No         | No       | [#78][#78]
-prepareStatement(sql, RETURN_GENERATED_KEYS)          | No        | No         | No       | [#77][#77]; blocked
-prepareStatement(sql, columnIndexes)                  | No        | No         | No       | [#77][#77]; blocked
 prepareStatement(sql, type, concurrency)              | Yes       | No         | No       | [#85][#85], [#86][#86]
 prepareStatement(sql, type, concurrency, holdability) | Yes       | No         | No       | [#85][#85], [#86][#86], [#87][#87]
-prepareStatement(sql, columnNames)                    | No        | No         | No       | [#77][#77]; blocked
-releaseSavepoint                                      | No        | No         | No       |
 rollback                                              | Yes       | No         | No       | [#63][#63]; blocked
-rollback(savepoint)                                   | No        | No         | No       |
 setAutoCommit                                         | Yes       | No         | No       | [#63][#63]; blocked
 setCatalog                                            | Yes       | Yes        | No       | dumb, but enough
 setClientInfo(properties)                             | Yes       | No         | No       | [#74][#74]
 setClientInfo(name, value)                            | Yes       | No         | No       | [#74][#74]
 setHoldability                                        | Yes       | No         | No       | [#87][#87]
-setNetworkTimeout                                     | No        | Yes        | Yes      |
 setReadOnly                                           | Yes       | Yes        | No       | dumb, but enough
-setSavepoint                                          | No        | No         | No       |
-setSavepoint(name)                                    | No        | No         | No       |
 setSchema                                             | Yes       | Yes        | No       | dumb, but enough
 setTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
-setTypeMap                                            | No        | No         | No       |
 isWrapperFor                                          | Yes       | No         | No       | [#73][#73]
 unwrap                                                | Yes       | No         | No       | [#73][#73]
+createArrayOf                                         | No        | No         | No       | [#65][#65]; blocked
+createBlob                                            | No        | No         | No       | [#67][#67]
+createClob                                            | No        | No         | No       | [#66][#66]; blocked
+createNClob                                           | No        | No         | No       | [#68][#68]; blocked
+createSQLXML                                          | No        | No         | No       | [#69][#69]; blocked
+createStruct                                          | No        | No         | No       | [#70][#70]; blocked
+getNetworkTimeout                                     | No        | Yes        | Yes      |
+getTypeMap                                            | No        | No         | No       |
+prepareCall(sql)                                      | No        | No         | No       |
+prepareCall(sql, type, concurrency)                   | No        | No         | No       | [#85][#85], [#86][#86]
+prepareCall(sql, type, concurrency, holdability)      | No        | No         | No       | [#85][#85], [#86][#86], [#87][#87]
+prepareStatement(sql, RETURN_GENERATED_KEYS)          | No        | No         | No       | [#77][#77]; blocked
+prepareStatement(sql, columnIndexes)                  | No        | No         | No       | [#77][#77]; blocked
+prepareStatement(sql, columnNames)                    | No        | No         | No       | [#77][#77]; blocked
+releaseSavepoint                                      | No        | No         | No       |
+rollback(savepoint)                                   | No        | No         | No       |
+setNetworkTimeout                                     | No        | Yes        | Yes      |
+setSavepoint                                          | No        | No         | No       |
+setSavepoint(name)                                    | No        | No         | No       |
+setTypeMap                                            | No        | No         | No       |
 
 interface java.sql.DatabaseMetaData;
 
