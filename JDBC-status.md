@@ -9,7 +9,7 @@ Blob              | No        | No                    | No                   | [
 CallableStatement | No        | No                    | No                   | [#64][#64]
 Clob              | No        | No                    | No                   | [#66][#66]; blocked
 Connection        | 35/55     | 13/35 + 2/20 optional | 5/35 + 2/20 optional |
-DatabaseMetaData  |           |                       |                      |
+DatabaseMetaData  | 176/176   | 44/176                | 3/176                |
 Driver            |           |                       |                      |
 DriverAction      |           |                       |                      |
 NClob             | No        | No                    | No                   | [#68][#68]; blocked
@@ -95,22 +95,22 @@ Method                                                | Required? | Supported? |
 ----------------------------------------------------- | --------- | ---------- | -------- | -------
 allProceduresAreCallable                              | Yes       | ?          | No       | [#110][#110]
 allTablesAreSelectable                                | Yes       | ?          | No       | [#110][#110]
-autoCommitFailureClosesAllResultSets                  |
-dataDefinitionCausesTransactionCommit                 |
-dataDefinitionIgnoredInTransactions                   |
-deletesAreDetected                                    |
-doesMaxRowSizeIncludeBlobs                            |
-generatedKeyAlwaysReturned                            |
-getAttributes                                         |
-getBestRowIdentifier                                  |
-getCatalogs                                           |
-getCatalogSeparator                                   |
+autoCommitFailureClosesAllResultSets                  | Yes       | ?          | No       | [#112][#112]
+dataDefinitionCausesTransactionCommit                 | Yes       | ?          | No       | [#112][#112]
+dataDefinitionIgnoredInTransactions                   | Yes       | ?          | No       | [#112][#112]
+deletesAreDetected                                    | Yes       | Yes        | No       |
+doesMaxRowSizeIncludeBlobs                            | Yes       | ?          | No       | [#109][#109]
+generatedKeyAlwaysReturned                            | Yes       | ?          | No       | [#112][#112]
+getAttributes                                         | Yes       | Yes        | No       | dumb, but enough (until we'll add UDTs)
+getBestRowIdentifier                                  | Yes       | No         | No       | [#114][#114]
+getCatalogs                                           | Yes       | Yes        | No       |
+getCatalogSeparator                                   | Yes       | Yes        | No       |
 getCatalogTerm                                        | Yes       | No         | No       | [#105][#105]
-getClientInfoProperties                               |
-getColumnPrivileges                                   |
-getColumns                                            |
-getConnection                                         |
-getCrossReference                                     |
+getClientInfoProperties                               | Yes       | No         | No       | [#74][#74]
+getColumnPrivileges                                   | Yes       | No         | No       | [#115][#115]
+getColumns                                            | Yes       | Yes        | Yes      |
+getConnection                                         | Yes       | Yes        | No       |
+getCrossReference                                     | Yes       | No         | No       | [#116][#116]
 getDatabaseMajorVersion                               | Yes       | No         | No       | [#106][#106]
 getDatabaseMinorVersion                               | Yes       | No         | No       | [#106][#106]
 getDatabaseProductName                                | Yes       | Yes        | No       | [#106][#106]
@@ -120,13 +120,13 @@ getDriverMajorVersion                                 | Yes       | Yes        |
 getDriverMinorVersion                                 | Yes       | Yes        | No       |
 getDriverName                                         | Yes       | Yes        | No       |
 getDriverVersion                                      | Yes       | Yes        | No       |
-getExportedKeys                                       |
+getExportedKeys                                       | Yes       | No         | No       | [#116][#116]
 getExtraNameCharacters                                | Yes       | No         | No       | [#105][#105]
-getFunctionColumns                                    |
-getFunctions                                          |
+getFunctionColumns                                    | Yes       | No         | No       | [#118][#118]
+getFunctions                                          | Yes       | No         | No       | [#104][#104]
 getIdentifierQuoteString                              | Yes       | No         | No       | [#105][#105]
-getImportedKeys                                       |
-getIndexInfo                                          |
+getImportedKeys                                       | Yes       | No         | No       | [#116][#116]
+getIndexInfo                                          | Yes       | No         | No       | [#117][#117]
 getJDBCMajorVersion                                   | Yes       | Yes        | No       | [#106][#106]
 getJDBCMinorVersion                                   | Yes       | Yes        | No       | [#106][#106]
 getMaxBinaryLiteralLength                             | Yes       | No         | No       | [#105][#105]
@@ -151,124 +151,124 @@ getMaxTableNameLength                                 | Yes       | No         |
 getMaxTablesInSelect                                  | Yes       | No         | No       | [#109][#109]
 getMaxUserNameLength                                  | Yes       | No         | No       | [#105][#105]
 getNumericFunctions                                   | Yes       | No         | No       | [#82][#82]
-getPrimaryKeys                                        |
-getProcedureColumns                                   | Yes       | Yes        | No       | dumb, but enough
+getPrimaryKeys                                        | Yes       | Yes        | Yes      |
+getProcedureColumns                                   | Yes       | No         | No       | [#118][#118]
 getProcedures                                         | Yes       | No         | No       | [#104][#104]
 getProcedureTerm                                      | Yes       | No         | No       | [#105][#105]
-getPseudoColumns                                      |
-getResultSetHoldability                               |
-getRowIdLifetime                                      |
-getSchemas                                            |
-getSchemas                                            |
+getPseudoColumns                                      | Yes       | Yes        | No       | dumb, but enough
+getResultSetHoldability                               | Yes       | No         | No       | [#87][#87]
+getRowIdLifetime                                      | Yes       | Yes        | No       |
+getSchemas()                                          | Yes       | Yes        | No       |
+getSchemas(catalog, schemaPattern)                    | Yes       | Yes        | No       |
 getSchemaTerm                                         | Yes       | No         | No       | [#105][#105]
 getSearchStringEscape                                 | Yes       | No         | No       | [#105][#105]
 getSQLKeywords                                        | Yes       | No         | No       | [#105][#105]
-getSQLStateType                                       |
+getSQLStateType                                       | Yes       | No         | No       | [#119][#119]
 getStringFunctions                                    | Yes       | No         | No       | [#82][#82]
-getSuperTables                                        |
-getSuperTypes                                         |
+getSuperTables                                        | Yes       | Yes        | No       | dumb, but enough (until we'll add structured types)
+getSuperTypes                                         | Yes       | Yes        | No       | dumb, but enough (until we'll add structured types)
 getSystemFunctions                                    | Yes       | No         | No       | [#82][#82]
-getTablePrivileges                                    |
+getTablePrivileges                                    | Yes       | No         | No       | [#115][#115]
 getTables                                             | Yes       | Yes        | Yes      |
-getTableTypes                                         | No        | No         | No       | [#107][#107]
+getTableTypes                                         | Yes       | No         | No       | [#107][#107]
 getTimeDateFunctions                                  | Yes       | No         | No       | [#82][#82]
-getTypeInfo                                           |
-getUDTs                                               |
-getURL                                                |
-getUserName                                           |
-getVersionColumns                                     |
-insertsAreDetected                                    |
-isCatalogAtStart                                      |
-isReadOnly                                            |
-locatorsUpdateCopy                                    |
-nullPlusNonNullIsNull                                 |
-nullsAreSortedAtEnd                                   |
-nullsAreSortedAtStart                                 |
-nullsAreSortedHigh                                    |
-nullsAreSortedLow                                     |
-othersDeletesAreVisible                               |
-othersInsertsAreVisible                               |
-othersUpdatesAreVisible                               |
-ownDeletesAreVisible                                  |
-ownInsertsAreVisible                                  |
-ownUpdatesAreVisible                                  |
-storesLowerCaseIdentifiers                            | Yes      | Yes     | No        | [#105][#105]
-storesLowerCaseQuotedIdentifiers                      | Yes      | Yes     | No        | [#105][#105]
-storesMixedCaseIdentifiers                            | Yes      | No      | No        | [#105][#105]
-storesMixedCaseQuotedIdentifiers                      | Yes      | Yes     | No        | [#105][#105]
-storesUpperCaseIdentifiers                            | Yes      | No      | No        | [#105][#105]
-storesUpperCaseQuotedIdentifiers                      | Yes      | Yes     | No        | [#105][#105]
-supportsAlterTableWithAddColumn                       | Yes      | ?       | No        | [#108][#108]
-supportsAlterTableWithDropColumn                      | Yes      | ?       | No        | [#108][#108]
-supportsANSI92EntryLevelSQL                           | Yes      | ?       | No        | [#108][#108]
-supportsANSI92FullSQL                                 | Yes      | ?       | No        | [#108][#108]
-supportsANSI92IntermediateSQL                         | Yes      | ?       | No        | [#108][#108]
-supportsBatchUpdates                                  | Yes      | ?       | No        | [#108][#108]
-supportsCatalogsInDataManipulation                    | Yes      | ?       | No        | [#108][#108]
-supportsCatalogsInIndexDefinitions                    | Yes      | ?       | No        | [#108][#108]
-supportsCatalogsInPrivilegeDefinitions                | Yes      | ?       | No        | [#108][#108]
-supportsCatalogsInProcedureCalls                      | Yes      | ?       | No        | [#108][#108]
-supportsCatalogsInTableDefinitions                    | Yes      | ?       | No        | [#108][#108]
-supportsColumnAliasing                                | Yes      | ?       | No        | [#108][#108]
-supportsConvert                                       | Yes      | ?       | No        | [#108][#108]
-supportsConvert                                       | Yes      | ?       | No        | [#108][#108]
-supportsCoreSQLGrammar                                | Yes      | ?       | No        | [#108][#108]
-supportsCorrelatedSubqueries                          | Yes      | ?       | No        | [#108][#108]
-supportsDataDefinitionAndDataManipulationTransactions | Yes      | ?       | No        | [#108][#108]
-supportsDataManipulationTransactionsOnly              | Yes      | ?       | No        | [#108][#108]
-supportsDifferentTableCorrelationNames                | Yes      | ?       | No        | [#108][#108]
-supportsExpressionsInOrderBy                          | Yes      | ?       | No        | [#108][#108]
-supportsExtendedSQLGrammar                            | Yes      | ?       | No        | [#108][#108]
-supportsFullOuterJoins                                | Yes      | ?       | No        | [#108][#108]
-supportsGetGeneratedKeys                              | Yes      | ?       | No        | [#108][#108]
-supportsGroupBy                                       | Yes      | ?       | No        | [#108][#108]
-supportsGroupByBeyondSelect                           | Yes      | ?       | No        | [#108][#108]
-supportsGroupByUnrelated                              | Yes      | ?       | No        | [#108][#108]
-supportsIntegrityEnhancementFacility                  | Yes      | ?       | No        | [#108][#108]
-supportsLikeEscapeClause                              | Yes      | ?       | No        | [#108][#108]
-supportsLimitedOuterJoins                             | Yes      | ?       | No        | [#108][#108]
-supportsMinimumSQLGrammar                             | Yes      | ?       | No        | [#108][#108]
-supportsMixedCaseIdentifiers                          | Yes      | No      | No        | [#105][#105] + [#108][#108]
-supportsMixedCaseQuotedIdentifiers                    | Yes      | No      | No        | [#105][#105] + [#108][#108]
-supportsMultipleOpenResults                           | Yes      | ?       | No        | [#108][#108]
-supportsMultipleResultSets                            | Yes      | ?       | No        | [#108][#108]
-supportsMultipleTransactions                          | Yes      | ?       | No        | [#108][#108]
-supportsNamedParameters                               | Yes      | ?       | No        | [#108][#108]
-supportsNonNullableColumns                            | Yes      | ?       | No        | [#108][#108]
-supportsOpenCursorsAcrossCommit                       | Yes      | ?       | No        | [#108][#108]
-supportsOpenCursorsAcrossRollback                     | Yes      | ?       | No        | [#108][#108]
-supportsOpenStatementsAcrossCommit                    | Yes      | ?       | No        | [#108][#108]
-supportsOpenStatementsAcrossRollback                  | Yes      | ?       | No        | [#108][#108]
-supportsOrderByUnrelated                              | Yes      | ?       | No        | [#108][#108]
-supportsOuterJoins                                    | Yes      | ?       | No        | [#108][#108]
-supportsPositionedDelete                              | Yes      | ?       | No        | [#108][#108]
-supportsPositionedUpdate                              | Yes      | ?       | No        | [#108][#108]
-supportsRefCursors                                    | Yes      | ?       | No        | [#108][#108]
-supportsResultSetConcurrency                          | Yes      | ?       | No        | [#108][#108]
-supportsResultSetHoldability                          | Yes      | ?       | No        | [#108][#108]
-supportsResultSetType                                 | Yes      | ?       | No        | [#108][#108]
-supportsSavepoints                                    | Yes      | ?       | No        | [#108][#108]
-supportsSchemasInDataManipulation                     | Yes      | ?       | No        | [#108][#108]
-supportsSchemasInIndexDefinitions                     | Yes      | ?       | No        | [#108][#108]
-supportsSchemasInPrivilegeDefinitions                 | Yes      | ?       | No        | [#108][#108]
-supportsSchemasInProcedureCalls                       | Yes      | ?       | No        | [#108][#108]
-supportsSchemasInTableDefinitions                     | Yes      | ?       | No        | [#108][#108]
-supportsSelectForUpdate                               | Yes      | ?       | No        | [#108][#108]
-supportsStatementPooling                              | Yes      | ?       | No        | [#108][#108]
-supportsStoredFunctionsUsingCallSyntax                | Yes      | No      | No        | [#82][#82] + [#108][#108]
-supportsStoredProcedures                              | Yes      | No      | No        | [#82][#82] + [#108][#108]
-supportsSubqueriesInComparisons                       | Yes      | ?       | No        | [#108][#108]
-supportsSubqueriesInExists                            | Yes      | ?       | No        | [#108][#108]
-supportsSubqueriesInIns                               | Yes      | ?       | No        | [#108][#108]
-supportsSubqueriesInQuantifieds                       | Yes      | ?       | No        | [#108][#108]
-supportsTableCorrelationNames                         | Yes      | ?       | No        | [#108][#108]
-supportsTransactionIsolationLevel                     | Yes      | No      | No        | [#103][#103] + [#108][#108]; blocked
-supportsTransactions                                  | Yes      | No      | No        | [#63][#63] + [#108][#108]; blocked
-supportsUnion                                         | Yes      | ?       | No        | [#108][#108]
-supportsUnionAll                                      | Yes      | ?       | No        | [#108][#108]
-updatesAreDetected                                    |
-usesLocalFilePerTable                                 |
-usesLocalFiles                                        |
+getTypeInfo                                           | Yes       | No         | No       | [#113][#113]
+getUDTs                                               | Yes       | Yes        | No       | dumb, but enough
+getURL                                                | Yes       | Yes        | No       |
+getUserName                                           | Yes       | Yes        | No       |
+getVersionColumns                                     | Yes       | Yes        | No       |
+insertsAreDetected                                    | Yes       | Yes        | No       |
+isCatalogAtStart                                      | Yes       | Yes        | No       |
+isReadOnly                                            | Yes       | Yes        | No       | dumb, but enough
+locatorsUpdateCopy                                    | Yes       | Yes        | No       |
+nullPlusNonNullIsNull                                 | Yes       | Yes        | No       |
+nullsAreSortedAtEnd                                   | Yes       | No         | No       | [#120][#120]
+nullsAreSortedAtStart                                 | Yes       | No         | No       | [#120][#120]
+nullsAreSortedHigh                                    | Yes       | No         | No       | [#120][#120]
+nullsAreSortedLow                                     | Yes       | No         | No       | [#120][#120]
+othersDeletesAreVisible                               | Yes       | Yes        | No       |
+othersInsertsAreVisible                               | Yes       | Yes        | No       |
+othersUpdatesAreVisible                               | Yes       | Yes        | No       |
+ownDeletesAreVisible                                  | Yes       | Yes        | No       |
+ownInsertsAreVisible                                  | Yes       | Yes        | No       |
+ownUpdatesAreVisible                                  | Yes       | Yes        | No       |
+storesLowerCaseIdentifiers                            | Yes       | Yes        | No       | [#105][#105]
+storesLowerCaseQuotedIdentifiers                      | Yes       | Yes        | No       | [#105][#105]
+storesMixedCaseIdentifiers                            | Yes       | No         | No       | [#105][#105]
+storesMixedCaseQuotedIdentifiers                      | Yes       | Yes        | No       | [#105][#105]
+storesUpperCaseIdentifiers                            | Yes       | No         | No       | [#105][#105]
+storesUpperCaseQuotedIdentifiers                      | Yes       | Yes        | No       | [#105][#105]
+supportsAlterTableWithAddColumn                       | Yes       | ?          | No       | [#108][#108]
+supportsAlterTableWithDropColumn                      | Yes       | ?          | No       | [#108][#108]
+supportsANSI92EntryLevelSQL                           | Yes       | ?          | No       | [#108][#108]
+supportsANSI92FullSQL                                 | Yes       | ?          | No       | [#108][#108]
+supportsANSI92IntermediateSQL                         | Yes       | ?          | No       | [#108][#108]
+supportsBatchUpdates                                  | Yes       | ?          | No       | [#108][#108]
+supportsCatalogsInDataManipulation                    | Yes       | ?          | No       | [#108][#108]
+supportsCatalogsInIndexDefinitions                    | Yes       | ?          | No       | [#108][#108]
+supportsCatalogsInPrivilegeDefinitions                | Yes       | ?          | No       | [#108][#108]
+supportsCatalogsInProcedureCalls                      | Yes       | ?          | No       | [#108][#108]
+supportsCatalogsInTableDefinitions                    | Yes       | ?          | No       | [#108][#108]
+supportsColumnAliasing                                | Yes       | ?          | No       | [#108][#108]
+supportsConvert                                       | Yes       | ?          | No       | [#108][#108]
+supportsConvert                                       | Yes       | ?          | No       | [#108][#108]
+supportsCoreSQLGrammar                                | Yes       | ?          | No       | [#108][#108]
+supportsCorrelatedSubqueries                          | Yes       | ?          | No       | [#108][#108]
+supportsDataDefinitionAndDataManipulationTransactions | Yes       | ?          | No       | [#108][#108]
+supportsDataManipulationTransactionsOnly              | Yes       | ?          | No       | [#108][#108]
+supportsDifferentTableCorrelationNames                | Yes       | ?          | No       | [#108][#108]
+supportsExpressionsInOrderBy                          | Yes       | ?          | No       | [#108][#108]
+supportsExtendedSQLGrammar                            | Yes       | ?          | No       | [#108][#108]
+supportsFullOuterJoins                                | Yes       | ?          | No       | [#108][#108]
+supportsGetGeneratedKeys                              | Yes       | ?          | No       | [#108][#108]
+supportsGroupBy                                       | Yes       | ?          | No       | [#108][#108]
+supportsGroupByBeyondSelect                           | Yes       | ?          | No       | [#108][#108]
+supportsGroupByUnrelated                              | Yes       | ?          | No       | [#108][#108]
+supportsIntegrityEnhancementFacility                  | Yes       | ?          | No       | [#108][#108]
+supportsLikeEscapeClause                              | Yes       | ?          | No       | [#108][#108]
+supportsLimitedOuterJoins                             | Yes       | ?          | No       | [#108][#108]
+supportsMinimumSQLGrammar                             | Yes       | ?          | No       | [#108][#108]
+supportsMixedCaseIdentifiers                          | Yes       | No         | No       | [#105][#105] + [#108][#108]
+supportsMixedCaseQuotedIdentifiers                    | Yes       | No         | No       | [#105][#105] + [#108][#108]
+supportsMultipleOpenResults                           | Yes       | ?          | No       | [#108][#108]
+supportsMultipleResultSets                            | Yes       | ?          | No       | [#108][#108]
+supportsMultipleTransactions                          | Yes       | ?          | No       | [#108][#108]
+supportsNamedParameters                               | Yes       | ?          | No       | [#108][#108]
+supportsNonNullableColumns                            | Yes       | ?          | No       | [#108][#108]
+supportsOpenCursorsAcrossCommit                       | Yes       | ?          | No       | [#108][#108]
+supportsOpenCursorsAcrossRollback                     | Yes       | ?          | No       | [#108][#108]
+supportsOpenStatementsAcrossCommit                    | Yes       | ?          | No       | [#108][#108]
+supportsOpenStatementsAcrossRollback                  | Yes       | ?          | No       | [#108][#108]
+supportsOrderByUnrelated                              | Yes       | ?          | No       | [#108][#108]
+supportsOuterJoins                                    | Yes       | ?          | No       | [#108][#108]
+supportsPositionedDelete                              | Yes       | ?          | No       | [#108][#108]
+supportsPositionedUpdate                              | Yes       | ?          | No       | [#108][#108]
+supportsRefCursors                                    | Yes       | ?          | No       | [#108][#108]
+supportsResultSetConcurrency                          | Yes       | ?          | No       | [#108][#108]
+supportsResultSetHoldability                          | Yes       | ?          | No       | [#108][#108] + [#87][#87]
+supportsResultSetType                                 | Yes       | ?          | No       | [#108][#108]
+supportsSavepoints                                    | Yes       | ?          | No       | [#108][#108]
+supportsSchemasInDataManipulation                     | Yes       | ?          | No       | [#108][#108]
+supportsSchemasInIndexDefinitions                     | Yes       | ?          | No       | [#108][#108]
+supportsSchemasInPrivilegeDefinitions                 | Yes       | ?          | No       | [#108][#108]
+supportsSchemasInProcedureCalls                       | Yes       | ?          | No       | [#108][#108]
+supportsSchemasInTableDefinitions                     | Yes       | ?          | No       | [#108][#108]
+supportsSelectForUpdate                               | Yes       | ?          | No       | [#108][#108]
+supportsStatementPooling                              | Yes       | ?          | No       | [#108][#108]
+supportsStoredFunctionsUsingCallSyntax                | Yes       | No         | No       | [#82][#82] + [#108][#108]
+supportsStoredProcedures                              | Yes       | No         | No       | [#82][#82] + [#108][#108]
+supportsSubqueriesInComparisons                       | Yes       | ?          | No       | [#108][#108]
+supportsSubqueriesInExists                            | Yes       | ?          | No       | [#108][#108]
+supportsSubqueriesInIns                               | Yes       | ?          | No       | [#108][#108]
+supportsSubqueriesInQuantifieds                       | Yes       | ?          | No       | [#108][#108]
+supportsTableCorrelationNames                         | Yes       | ?          | No       | [#108][#108]
+supportsTransactionIsolationLevel                     | Yes       | No         | No       | [#103][#103] + [#108][#108]; blocked
+supportsTransactions                                  | Yes       | No         | No       | [#63][#63] + [#108][#108]; blocked
+supportsUnion                                         | Yes       | ?          | No       | [#108][#108]
+supportsUnionAll                                      | Yes       | ?          | No       | [#108][#108]
+updatesAreDetected                                    | Yes       | Yes        | No       |
+usesLocalFilePerTable                                 | Yes       | Yes        | No       |
+usesLocalFiles                                        | Yes       | Yes        | No       |
 
 [#63]: https://github.com/tarantool/tarantool-java/issues/63
 [#64]: https://github.com/tarantool/tarantool-java/issues/64
@@ -297,6 +297,15 @@ usesLocalFiles                                        |
 [#108]: https://github.com/tarantool/tarantool-java/issues/108
 [#109]: https://github.com/tarantool/tarantool-java/issues/109
 [#110]: https://github.com/tarantool/tarantool-java/issues/110
+[#112]: https://github.com/tarantool/tarantool-java/issues/112
+[#113]: https://github.com/tarantool/tarantool-java/issues/113
+[#114]: https://github.com/tarantool/tarantool-java/issues/114
+[#115]: https://github.com/tarantool/tarantool-java/issues/115
+[#116]: https://github.com/tarantool/tarantool-java/issues/116
+[#117]: https://github.com/tarantool/tarantool-java/issues/117
+[#118]: https://github.com/tarantool/tarantool-java/issues/118
+[#119]: https://github.com/tarantool/tarantool-java/issues/119
+[#120]: https://github.com/tarantool/tarantool-java/issues/120
 
 ## Data model
 
