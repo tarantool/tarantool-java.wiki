@@ -5,7 +5,7 @@ package java.sql;
 Interface         | Required? | Supported?            | Covered?             | Details
 ----------------- | --------- | --------------------- | -------------------- | -------
 Connection        | 35/55     | 13/35 + 2/20 optional | 5/35 + 2/20 optional |
-DatabaseMetaData  | 176/176   | 44/176                | 3/176                |
+DatabaseMetaData  | 178/178   | 44/178                | 3/178                |
 Wrapper           | Yes       | No                    | No                   | [#73][#73]
 Driver            |           |                       |                      |
 DriverAction      |           |                       |                      |
@@ -269,6 +269,8 @@ supportsUnionAll                                      | Yes       | ?          |
 updatesAreDetected                                    | Yes       | Yes        | No       |
 usesLocalFilePerTable                                 | Yes       | Yes        | No       |
 usesLocalFiles                                        | Yes       | Yes        | No       |
+isWrapperFor                                          | Yes       | No         | No       | [#73][#73]
+unwrap                                                | Yes       | No         | No       | [#73][#73]
 
 [#63]: https://github.com/tarantool/tarantool-java/issues/63
 [#64]: https://github.com/tarantool/tarantool-java/issues/64
