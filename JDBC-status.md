@@ -1,5 +1,21 @@
 ## Status
 
+### Summary
+
+The following things are known to have issues or are not supported yet:
+
+- Date/time values are broken in tarantool.
+- BLOBs are broken in tarantool.
+- Large INTEGER values cannot be inserted (broken in tarantool too).
+- No callable / prepared callable statements.
+- No escape syntax support.
+- No batch execution.
+- 75% of provided metainfo is incorrect or not verified.
+
+This is not an exhaustive list.
+
+### API support
+
 package java.sql;
 
 Interface         | Required? | Supported?            | Covered?             | Details
@@ -349,8 +365,8 @@ Tarantool/SQL | Tarantool native | Tarantool/SQL constraints
 FLOAT         | number           | float64 for insert, native number (int+fp) for select
 DOUBLE        | number           | float64 for insert, native number (int+fp) for select
 REAL          | number           | float64 for insert, native number (int+fp) for select
-INT           | integer          | -2^63 .. 2^63-1 for insert, native integer (-2^63 .. 2^64-1) for select
-INTEGER       | integer          | -2^63 .. 2^63-1 for insert, native integer (-2^63 .. 2^64-1) for select
+INT           | integer          | -2^63 .. 2^63-1 for insert, native integer (-2^63 .. 2^64-1) for select; [#3810][#3810]
+INTEGER       | integer          | -2^63 .. 2^63-1 for insert, native integer (-2^63 .. 2^64-1) for select; [#3810][#3810]
 DECIMAL       | number           | same as REAL
 DECIMAL(N)    | number           | same as REAL
 DECIMAL(N, M) | number           | same as REAL
@@ -381,6 +397,7 @@ scalar           | all above, bin 8/16/32, bool                          | all a
 [static_types]: https://github.com/tarantool/tarantool/issues?q=is%3Aissue+is%3Aopen+label%3A%22sql+static+types%22
 [#3694]: https://github.com/tarantool/tarantool/issues/3694
 [#3650]: https://github.com/tarantool/tarantool/issues/3650
+[#3810]: https://github.com/tarantool/tarantool/issues/3810
 [j#45]: https://github.com/tarantool/tarantool-java/issues/45
 
 ## Links
