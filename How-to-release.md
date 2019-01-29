@@ -119,7 +119,7 @@ $ mvn release:perform
 ```
 
 Go to 'Staging repositories' at oss.sonatype.org, choose the new connector
-version and click the 'close' button.
+version and click the 'close' button. Then click 'release' button.
 
 XXX: Maybe smth like -DautoReleaseAfterClose=true will allow to perform the
 last step from maven? Need to check.
