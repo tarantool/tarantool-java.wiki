@@ -20,8 +20,8 @@ package java.sql;
 
 Interface         | Required? | Supported?            | Covered?             | Details
 ----------------- | --------- | --------------------- | -------------------- | -------
-Connection        | 35/55     | 13/35 + 2/20 optional | 5/35 + 2/20 optional |
-DatabaseMetaData  | 178/178   | 44/178                | 3/178                |
+Connection        | 35/55     | 17/35 + 2/20 optional | 9/35 + 2/20 optional |
+DatabaseMetaData  | 178/178   | 46/178                | 9/178                |
 Wrapper           | Yes       | No                    | No                   | [#73][#73]
 Driver            |           |                       |                      |
 DriverAction      |           |                       |                      |
@@ -55,12 +55,12 @@ close                                                 | Yes       | Yes        |
 commit                                                | Yes       | No         | No       | [#63][#63]; blocked
 createStatement                                       | Yes       | Yes        | Yes      |
 createStatement(type, concurrency)                    | Yes       | No         | No       | [#85][#85], [#86][#86]
-createStatement(type, concurrency, holdability)       | Yes       | No         | No       | [#85][#85], [#86][#86], [#87][#87]
+createStatement(type, concurrency, holdability)       | Yes       | No         | No       | [#85][#85], [#86][#86]
 getAutoCommit                                         | Yes       | No         | No       | [#63][#63]; blocked
 getCatalog                                            | Yes       | Yes        | No       | dumb, but enough
 getClientInfo                                         | Yes       | No         | No       | [#74][#74]
 getClientInfo(name)                                   | Yes       | No         | No       | [#74][#74]
-getHoldability                                        | Yes       | No         | No       | [#87][#87]
+getHoldability                                        | Yes       | Yes        | Yes      |
 getMetaData                                           | Yes       | Yes        | Yes      |
 getSchema                                             | Yes       | Yes        | No       | dumb, but enough
 getTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
@@ -72,18 +72,18 @@ nativeSQL                                             | Yes       | No         |
 prepareStatement(sql)                                 | Yes       | Yes        | Yes      |
 prepareStatement(sql, NO_GENERATED_KEYS)              | Yes       | No         | No       | [#78][#78]
 prepareStatement(sql, type, concurrency)              | Yes       | No         | No       | [#85][#85], [#86][#86]
-prepareStatement(sql, type, concurrency, holdability) | Yes       | No         | No       | [#85][#85], [#86][#86], [#87][#87]
+prepareStatement(sql, type, concurrency, holdability) | Yes       | No         | No       | [#85][#85], [#86][#86]
 rollback                                              | Yes       | No         | No       | [#63][#63]; blocked
 setAutoCommit                                         | Yes       | No         | No       | [#63][#63]; blocked
 setCatalog                                            | Yes       | Yes        | No       | dumb, but enough
 setClientInfo(properties)                             | Yes       | No         | No       | [#74][#74]
 setClientInfo(name, value)                            | Yes       | No         | No       | [#74][#74]
-setHoldability                                        | Yes       | No         | No       | [#87][#87]
+setHoldability                                        | Yes       | Yes        | Yes      |
 setReadOnly                                           | Yes       | Yes        | No       | dumb, but enough
 setSchema                                             | Yes       | Yes        | No       | dumb, but enough
 setTransactionIsolation                               | Yes       | No         | No       | [#103][#103]; blocked
-isWrapperFor                                          | Yes       | No         | No       | [#73][#73]
-unwrap                                                | Yes       | No         | No       | [#73][#73]
+isWrapperFor                                          | Yes       | Yes        | Yes      |
+unwrap                                                | Yes       | Yes        | Yes      |
 createArrayOf                                         | No        | No         | No       | [#65][#65]; blocked
 createBlob                                            | No        | No         | No       | [#67][#67]
 createClob                                            | No        | No         | No       | [#66][#66]; blocked
@@ -94,7 +94,7 @@ getNetworkTimeout                                     | No        | Yes        |
 getTypeMap                                            | No        | No         | No       |
 prepareCall(sql)                                      | No        | No         | No       |
 prepareCall(sql, type, concurrency)                   | No        | No         | No       | [#85][#85], [#86][#86]
-prepareCall(sql, type, concurrency, holdability)      | No        | No         | No       | [#85][#85], [#86][#86], [#87][#87]
+prepareCall(sql, type, concurrency, holdability)      | No        | No         | No       | [#85][#85], [#86][#86]
 prepareStatement(sql, RETURN_GENERATED_KEYS)          | No        | No         | No       | [#77][#77]; blocked
 prepareStatement(sql, columnIndexes)                  | No        | No         | No       | [#77][#77]; blocked
 prepareStatement(sql, columnNames)                    | No        | No         | No       | [#77][#77]; blocked
@@ -172,7 +172,7 @@ getProcedureColumns                                   | Yes       | No         |
 getProcedures                                         | Yes       | No         | No       | [#104][#104]
 getProcedureTerm                                      | Yes       | No         | No       | [#105][#105]
 getPseudoColumns                                      | Yes       | Yes        | No       | dumb, but enough
-getResultSetHoldability                               | Yes       | No         | No       | [#87][#87]
+getResultSetHoldability                               | Yes       | Yes        | Yes      |
 getRowIdLifetime                                      | Yes       | Yes        | No       |
 getSchemas()                                          | Yes       | Yes        | No       |
 getSchemas(catalog, schemaPattern)                    | Yes       | Yes        | No       |
@@ -261,7 +261,7 @@ supportsPositionedDelete                              | Yes       | ?          |
 supportsPositionedUpdate                              | Yes       | ?          | No       | [#108][#108]
 supportsRefCursors                                    | Yes       | ?          | No       | [#108][#108]
 supportsResultSetConcurrency                          | Yes       | ?          | No       | [#108][#108]
-supportsResultSetHoldability                          | Yes       | ?          | No       | [#108][#108] + [#87][#87]
+supportsResultSetHoldability                          | Yes       | Yes        | Yes      |
 supportsResultSetType                                 | Yes       | ?          | No       | [#108][#108]
 supportsSavepoints                                    | Yes       | ?          | No       | [#108][#108]
 supportsSchemasInDataManipulation                     | Yes       | ?          | No       | [#108][#108]
@@ -306,7 +306,6 @@ unwrap                                                | Yes       | No         |
 [#82]: https://github.com/tarantool/tarantool-java/issues/82
 [#85]: https://github.com/tarantool/tarantool-java/issues/85
 [#86]: https://github.com/tarantool/tarantool-java/issues/86
-[#87]: https://github.com/tarantool/tarantool-java/issues/87
 [#103]: https://github.com/tarantool/tarantool-java/issues/103
 [#104]: https://github.com/tarantool/tarantool-java/issues/104
 [#105]: https://github.com/tarantool/tarantool-java/issues/105
