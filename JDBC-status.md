@@ -14,6 +14,26 @@ The following things are known to have issues or are not supported yet:
 
 This is not an exhaustive list.
 
+### JDBC acceptance criteria
+
+Here is a potential list of software to test JDBC a completeness coverage level:
+
+Web apps:
+- [External SQL Storage for TeamCity](https://confluence.jetbrains.com/display/TCD18/Setting+up+an+External+Database)
+- [CMS written in Java](https://en.wikipedia.org/wiki/List_of_content_management_systems#Java)
+- [Business Process Engines](https://en.wikipedia.org/wiki/List_of_BPMN_2.0_engines#List_of_BPMN_2.0_engines)
+
+Libraries / Frameworks:
+- [Quartz](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/configuration/ConfigJobStoreTX.html)
+- [Spring Security (built-in JdbcDaoImpl)](https://docs.spring.io/spring-security/site/docs/5.1.5.RELEASE/reference/htmlsingle/#appendix-schema)
+
+Dev apps / Clients:
+- [IntelliJ IDEA - Database Window](https://www.jetbrains.com/help/idea/database-tool-window.html)
+- [SQL Ectron](https://sqlectron.github.io/)
+- [LibreOffice Database](https://help.libreoffice.org/Common/JDBC_Connection)
+- [Squirrel SQL Client](http://squirrel-sql.sourceforge.net/index.php?page=screenshots)
+- [SQL Workbench/J](http://www.sql-workbench.eu/getting-started.html)
+
 ### API support
 
 package java.sql;
