@@ -16,7 +16,7 @@ This is not an exhaustive list.
 
 ### JDBC acceptance criteria
 
-Here is a potential list of software to test JDBC a completeness coverage level:
+Here is a potential list of software to test JDBC completeness coverage level:
 
 Web apps:
 - [External SQL Storage for TeamCity](https://confluence.jetbrains.com/display/TCD18/Setting+up+an+External+Database)
