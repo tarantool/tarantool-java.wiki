@@ -1,5 +1,15 @@
 ## Status
 
+### Driver type
+
+The connector is `Type 4`-driver written in pure Java,
+and uses a native network protocol to communicate with
+Tarantool server.
+
+See also:
+- Chapter 9.1 in [JDBC spec][jdbc_spec].
+- [Tarantool SQL Protocol][tnt_sql_proto]
+
 ### Summary
 
 The following things are known to have issues or are not supported yet:
@@ -422,8 +432,11 @@ scalar           | all above, bin 8/16/32, bool                          | all a
 ## Links
 
 * [JDBC API][jdbc_api].
+* [JDBC Spec][jdbc_spec].
 
 [jdbc_api]: https://docs.oracle.com/javase/8/docs/api/java/sql/package-summary.html
+[jdbc_spec]: https://download.oracle.com/otndocs/jcp/jdbc-4_2-mrel2-spec/index.html
+[tnt_sql_proto]: https://www.tarantool.io/en/doc/2.1/dev_guide/internals/sql_protocol
 
 ## Notes
 
