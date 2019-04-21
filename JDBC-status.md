@@ -1,15 +1,5 @@
 ## Status
 
-### Driver type
-
-The connector is `Type 4`-driver written in pure Java,
-and uses a native network protocol to communicate with
-Tarantool server.
-
-See also:
-- Chapter 9.1 in [JDBC spec][jdbc_spec].
-- [Tarantool SQL Protocol][tnt_sql_proto]
-
 ### Summary
 
 The following things are known to have issues or are not supported yet:
@@ -23,6 +13,16 @@ The following things are known to have issues or are not supported yet:
 - 75% of provided metainfo is incorrect or not verified.
 
 This is not an exhaustive list.
+
+### Driver type
+
+The connector is `Type 4`-driver written in pure Java,
+and uses a native network protocol to communicate with
+Tarantool server.
+
+See also:
+- Chapter 9.1 in [JDBC spec][jdbc_spec].
+- [Tarantool SQL Protocol][tnt_sql_proto].
 
 ### JDBC acceptance criteria
 
