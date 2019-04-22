@@ -46,36 +46,38 @@ Dev apps / Clients:
 
 ### API support
 
-package java.sql;
+#### Package `java.sql` summary
 
-Interface         | Required? | Supported?            | Covered?             | Details
------------------ | --------- | --------------------- | -------------------- | -------
-Connection        | 35/55     | 17/35 + 2/20 optional | 9/35 + 2/20 optional |
-DatabaseMetaData  | 178/178   | 46/178                | 9/178                |
-Wrapper           | Yes       | No                    | No                   | [#73][#73]
-Driver            |           |                       |                      |
-DriverAction      |           |                       |                      |
-ParameterMetaData |           |                       |                      |
-PreparedStatement |           |                       |                      |
-Ref               |           |                       |                      |
-ResultSet         |           |                       |                      |
-ResultSetMetaData |           |                       |                      |
-RowId             |           |                       |                      |
-Savepoint         |           |                       |                      |
-SQLData           |           |                       |                      |
-SQLInput          |           |                       |                      |
-SQLOutput         |           |                       |                      |
-Statement         |           |                       |                      |
-Array             | No        | No                    | No                   | [#65][#65]; blocked
-Blob              | No        | No                    | No                   | [#67][#67]
-CallableStatement | No        | No                    | No                   | [#64][#64]
-Clob              | No        | No                    | No                   | [#66][#66]; blocked
-NClob             | No        | No                    | No                   | [#68][#68]; blocked
-SQLType           | N/A       | N/A                   | N/A                  |
-SQLXML            | No        | No                    | No                   | [#69][#69]; blocked
-Struct            | No        | No                    | No                   | [#70][#70]; blocked
+Interface          | Required  | Supported             | Covered               | Details
+------------------ | --------- | --------------------- | --------------------- | -------------------
+Connection         | 35/55     | 17/35 + 2/20          | 9/35 + 2/20           |
+DatabaseMetaData   | 178/178   | 46/178                | 9/178                 |
+Wrapper            | 10/12     | 10/12                 | 10/12                 | [#73][#73]
+Driver             | 6/7       | 4/7                   | 2/7                   |
+DriverAction*      | 1/1       | 0/1                   | 0/1                   |
+ParameterMetaData  | 9/9       | 0/9                   | 0/9                   |
+PreparedStatement  | 34/57     | 24/34 + 3/23          | 12/34 + 0/23          |
+Ref*               | 4/4       | 0/4                   | 0/4                   |
+ResultSet          | 55/192    | 45/55 + 19/137        | 18/55 + 14/137          |
+ResultSetMetaData  | 20/20     | 4/20                  | 4/20                  |
+RowId*             | 4/4       | 0/4                   | 0/4                   |
+Savepoint*         | 2/2       | 0/2                   | 0/2                   | ; blocked
+SQLData*           | 3/3       | 0/3                   | 0/3                   |
+SQLInput*          | 19/28     | 0/19 + 0/9            | 0/19 + 0/9            |
+SQLOutput*         | 19/28     | 0/19 + 0/9            | 0/19 + 0/9            |
+Statement          | 38/49     | 15/38 + 0/11          | 15/38 + 0/11          |
+Array*             | 11/11     | 0/11                  | 0/11                  | [#65][#65]; blocked
+Blob*              | 11/11     | 0/11                  | 0/11                  | [#67][#67]
+CallableStatement* | 25/121    | 0/25 + 0/96           | 0/25 + 0/96           | [#64][#64]
+Clob*              | 13/13     | 0/13                  | 0/13                  | [#66][#66]; blocked
+NClob*             | 13/13     | 0/13                  | 0/13                  | [#68][#68]; blocked
+SQLType            | N/A       | N/A                   | N/A                   |
+SQLXML*            | 9/9       | 0/9                   | 0/9                   | [#69][#69]; blocked
+Struct*            | 3/3       | 0/3                   | 0/3                   | [#70][#70]; blocked
 
-interface java.sql.Connection;
+\* optional interface, but if it's implemented then the implementation must support all methods required.
+
+#### interface `java.sql.Connection`
 
 Method                                                | Required? | Supported? | Covered? | Details
 ----------------------------------------------------- | --------- | ---------- | -------- | -------
@@ -135,7 +137,7 @@ setSavepoint                                          | No        | No         |
 setSavepoint(name)                                    | No        | No         | No       |
 setTypeMap                                            | No        | No         | No       |
 
-interface java.sql.DatabaseMetaData;
+#### interface `java.sql.DatabaseMetaData`
 
 Method                                                | Required? | Supported? | Covered? | Details
 ----------------------------------------------------- | --------- | ---------- | -------- | -------
