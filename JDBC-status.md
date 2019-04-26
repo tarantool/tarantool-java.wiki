@@ -6,7 +6,7 @@
   - [Driver type](#driver-type)
   - [JDBC acceptance criteria](#jdbc-acceptance-criteria)
   - [API support](#api-support)
-    - [`java.sql` package TODO](#javasql-package-todo)
+    - [`java.sql` package](#javasql-package)
     - [`java.sql.Array` interface (optional)](#javasqlarray-interface-optional)
     - [`java.sql.Blob` interface (optional)](#javasqlblob-interface-optional)
     - [`java.sql.CallableStatement` interface (optional)](#javasqlcallablestatement-interface-optional)
@@ -81,7 +81,7 @@ Dev apps / Clients:
 
 ### API support
 
-#### `java.sql` package TODO
+#### `java.sql` package
 
 > NOTE: \* optional interface, but if it's implemented then the implementation must
 > support all methods required.
