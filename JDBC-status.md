@@ -88,28 +88,28 @@ Dev apps / Clients:
 
 | Interface           | Required | Supported      | Covered        | Details             |
 | ------------------- | -------- | -------------- | -------------- | ------------------- |
-| Connection          | 35/55    | 17/35 + 2/20   | 9/35 + 2/20    |                     |
-| DatabaseMetaData    | 178/178  | 46/178         | 9/178          |                     |
-| Wrapper             | 10/12    | 10/12          | 10/12          | [#73][#73]          |
-| Driver              | 6/7      | 4/7            | 2/7            |                     |
-| DriverAction\*      | 1/1      | 0/1            | 0/1            |                     |
-| ParameterMetaData   | 9/9      | 0/9            | 0/9            |                     |
-| PreparedStatement   | 34/57    | 24/34 + 3/23   | 12/34 + 0/23   |                     |
-| Ref\*               | 4/4      | 0/4            | 0/4            |                     |
-| ResultSet           | 55/192   | 45/55 + 19/137 | 18/55 + 14/137 |                     |
-| ResultSetMetaData   | 20/20    | 4/20           | 4/20           |                     |
-| RowId\*             | 4/4      | 0/4            | 0/4            |                     |
-| Savepoint\*         | 2/2      | 0/2            | 0/2            | ; blocked           |
-| SQLInput\*          | 19/28    | 0/19 + 0/9     | 0/19 + 0/9     |                     |
-| SQLOutput\*         | 19/28    | 0/19 + 0/9     | 0/19 + 0/9     |                     |
-| Statement           | 38/49    | 15/38 + 0/11   | 15/38 + 0/11   |                     |
 | Array\*             | 11/11    | 0/11           | 0/11           | [#65][#65]; blocked |
 | Blob\*              | 11/11    | 0/11           | 0/11           | [#67][#67]          |
 | CallableStatement\* | 25/121   | 0/25 + 0/96    | 0/25 + 0/96    | [#64][#64]          |
 | Clob\*              | 13/13    | 0/13           | 0/13           | [#66][#66]; blocked |
+| Connection          | 32/52    | 19/32 + 2/20   | 12/32 + 2/20   |                     |
+| DatabaseMetaData    | 176/176  | 52/176         | 20/176         |                     |
+| Driver              | 7/8      | 7/8            | 4/8            |                     |
+| DriverAction\*      | 1/1      | 0/1            | 0/1            |                     |
 | NClob\*             | 13/13    | 0/13           | 0/13           | [#68][#68]; blocked |
+| ParameterMetaData   | 9/9      | 0/9            | 0/9            |                     |
+| PreparedStatement   | 34/58    | 27/34 + 4/24   | 12/34 + 0/24   |                     |
+| Ref\*               | 4/4      | 0/4            | 0/4            |                     |
+| ResultSet           | 56/193   | 47/56 + 17/137 | 16/56 + 13/137 |                     |
+| ResultSetMetaData   | 21/21    | 3/21           | 3/21           |                     |
+| RowId\*             | 4/4      | 0/4            | 0/4            |                     |
+| Savepoint\*         | 2/2      | 0/2            | 0/2            | ; blocked           |
+| SQLInput\*          | 19/28    | 0/19 + 0/9     | 0/19 + 0/9     |                     |
+| SQLOutput\*         | 18/28    | 0/18 + 0/10    | 0/18 + 0/10    |                     |
 | SQLXML\*            | 9/9      | 0/9            | 0/9            | [#69][#69]; blocked |
+| Statement           | 37/50    | 17/37 + 0/13   | 12/38 + 0/13   |                     |
 | Struct\*            | 3/3      | 0/3            | 0/3            | [#70][#70]; blocked |
+| Wrapper             | 14/16    | 12/14 + 0/2    | 12/14 + 0/2    | [#73][#73]          |
 
 #### `java.sql.Array` interface (optional)
 
@@ -1114,10 +1114,12 @@ Dev apps / Clients:
 > `PreparedStatement`, `ResultSet`, `ResultSetMetaData`, and `Statement` interfaces and should be considered 
 > in scope of theirs implementations 
 
+> NOTE: \* must be implemented by `CallableStatement` interface if it's supported
+
 | Method                                   | Required? | Supported? | Covered? | Details |
 | ---------------------------------------- | --------- | ---------- | -------- | ------- |
-| CallableStatement.isWrapperFor(Class<?>) | Yes       | No         | No       |         |
-| CallableStatement.unwrap(Class<T>)       | Yes       | No         | No       |         |
+| CallableStatement.isWrapperFor(Class<?>) | No\*      | No         | No       |         |
+| CallableStatement.unwrap(Class<T>)       | No\*      | No         | No       |         |
 | Connection.isWrapperFor(Class<?>)        | Yes       | Yes        | Yes      |         |
 | Connection.unwrap(Class<T>)              | Yes       | Yes        | Yes      |         |
 | DatabaseMetaData.isWrapperFor(Class<?>)  | Yes       | Yes        | Yes      |         |
