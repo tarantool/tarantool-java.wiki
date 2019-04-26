@@ -11,22 +11,22 @@
     - [`java.sql.Blob` interface (optional)](#javasqlblob-interface-optional)
     - [`java.sql.CallableStatement` interface (optional)](#javasqlcallablestatement-interface-optional)
     - [`java.sql.Clob` interface (optional)](#javasqlclob-interface-optional)
-    - [`java.sql.Connection` interface [outdated]](#javasqlconnection-interface-outdated)
-    - [`java.sql.DatabaseMetaData` interface [outdated]](#javasqldatabasemetadata-interface-outdated)
+    - [`java.sql.Connection` interface](#javasqlconnection-interface)
+    - [`java.sql.DatabaseMetaData` interface](#javasqldatabasemetadata-interface)
     - [`java.sql.Driver` interface](#javasqldriver-interface)
     - [`java.sql.DriverAction` interface (optional)](#javasqldriveraction-interface-optional)
     - [`java.sql.NClob` interface (optional)](#javasqlnclob-interface-optional)
     - [`java.sql.ParameterMetaData` interface](#javasqlparametermetadata-interface)
     - [`java.sql.PreparedStatement` interface](#javasqlpreparedstatement-interface)
     - [`java.sql.Ref` interface (optional)](#javasqlref-interface-optional)
-    - [`java.sql.ResultSet` interface [outdated]](#javasqlresultset-interface-outdated)
+    - [`java.sql.ResultSet` interface](#javasqlresultset-interface)
     - [`java.sql.ResultSetMetaData` interface](#javasqlresultsetmetadata-interface)
     - [`java.sql.RowId` interface (optional)](#javasqlrowid-interface-optional)
     - [`java.sql.Savepoint` interface (optional)](#javasqlsavepoint-interface-optional)
     - [`java.sql.SQLInput` interface (optional)](#javasqlsqlinput-interface-optional)
     - [`java.sql.SQLOutput` interface (optional)](#javasqlsqloutput-interface-optional)
     - [`java.sql.SQLXML` interface (optional)](#javasqlsqlxml-interface-optional)
-    - [`java.sql.Statement` interface [outdated]](#javasqlstatement-interface-outdated)
+    - [`java.sql.Statement` interface](#javasqlstatement-interface)
     - [`java.sql.Struct` interface (optional)](#javasqlstruct-interface-optional)
     - [`java.sql.Wrapper` interface](#javasqlwrapper-interface)
 - [Data model](#data-model)
@@ -152,126 +152,134 @@ Dev apps / Clients:
 #### `java.sql.CallableStatement` interface (optional)
 
 > NOTE: It must implement the `CallableStatement` interface if the method
-`DatabaseMetaData.supportsStoredProcedures()` returns `true`
+> `DatabaseMetaData.supportsStoredProcedures()` returns `true`
 
 > NOTE: \* is not required to implement the methods unless the driver supports the 
 > associated data type.
 
-| Method                                     | Required? | Supported? | Covered? | Details |
-| ------------------------------------------ | --------- | ---------- | -------- | ------- |
-| getArray(String)                           | No\*      | No         | No       |         |
-| getArray(int)                              | No\*      | No         | No       |         |
-| getBigDecimal(String)                      | No        | No         | No       |         |
-| getBigDecimal(int)                         | Yes       | No         | No       |         |
-| getBigDecimal(int, int)                    | No        | No         | No       |         |
-| getBlob(String)                            | No\*      | No         | No       |         |
-| getBlob(int)                               | No\*      | No         | No       |         |
-| getBoolean(String)                         | No        | No         | No       |         |
-| getBoolean(int)                            | Yes       | No         | No       |         |
-| getByte(String)                            | No        | No         | No       |         |
-| getByte(int)                               | Yes       | No         | No       |         |
-| getBytes(String)                           | No        | No         | No       |         |
-| getBytes(int)                              | Yes       | No         | No       |         |
-| getCharacterStream(String)                 | No        | No         | No       |         |
-| getCharacterStream(int)                    | Yes       | No         | No       |         |
-| getClob(String)                            | No\*      | No         | No       |         |
-| getClob(int)                               | No\*      | No         | No       |         |
-| getDate(String)                            | No        | No         | No       |         |
-| getDate(String, Calendar)                  | No        | No         | No       |         |
-| getDate(int)                               | Yes       | No         | No       |         |
-| getDate(int, Calendar)                     | Yes       | No         | No       |         |
-| getDouble(String)                          | No        | No         | No       |         |
-| getDouble(int)                             | Yes       | No         | No       |         |
-| getFloat(String)                           | No        | No         | No       |         |
-| getFloat(int)                              | Yes       | No         | No       |         |
-| getInt(String)                             | No        | No         | No       |         |
-| getInt(int)                                | Yes       | No         | No       |         |
-| getLong(String)                            | No        | No         | No       |         |
-| getLong(int)                               | Yes       | No         | No       |         |
-| getNCharacterStream(String)                | No\*      | No         | No       |         |
-| getNCharacterStream(int)                   | No\*      | No         | No       |         |
-| getNClob(String)                           | No\*      | No         | No       |         |
-| getNClob(int)                              | No\*      | No         | No       |         |
-| getNString(String)                         | No\*      | No         | No       |         |
-| getNString(int)                            | No\*      | No         | No       |         |
-| getObject(String)                          | No        | No         | No       |         |
-| getObject(String, Class<T>)                | No        | No         | No       |         |
-| getObject(String, Map<String,Class<?>>)    | No        | No         | No       |         |
-| getObject(int)                             | Yes       | No         | No       |         |
-| getObject(int, Class<T>)                   | No        | No         | No       |         |
-| getObject(int, Map<String,Class<?>>)       | No\*      | No         | No       |         |
-| getRef(String)                             | No\*      | No         | No       |         |
-| getRef(int)                                | No\*      | No         | No       |         |
-| getRowId(String)                           | No\*      | No         | No       |         |
-| getRowId(int)                              | No\*      | No         | No       |         |
-| getSQLXML(String)                          | No\*      | No         | No       |         |
-| getSQLXML(int)                             | No\*      | No         | No       |         |
-| getShort(String)                           | No        | No         | No       |         |
-| getShort(int)                              | Yes       | No         | No       |         |
-| getString(String)                          | No        | No         | No       |         |
-| getString(int)                             | Yes       | No         | No       |         |
-| getTime(String)                            | No        | No         | No       |         |
-| getTime(String, Calendar)                  | No        | No         | No       |         |
-| getTime(int)                               | Yes       | No         | No       |         |
-| getTime(int, Calendar)                     | Yes       | No         | No       |         |
-| getTimestamp(String)                       | No        | No         | No       |         |
-| getTimestamp(String, Calendar)             | No        | No         | No       |         |
-| getTimestamp(int)                          | Yes       | No         | No       |         |
-| getTimestamp(int, Calendar)                | Yes       | No         | No       |         |
-| getURL(String)                             | No\*      | No         | No       |         |
-| getURL(int)                                | No\*      | No         | No       |         |
-| registerOutParameter(String, int)          | No        | No         | No       |         |
-| registerOutParameter(String, int, String)  | No\*      | No         | No       |         |
-| registerOutParameter(String, int, int)     | No        | No         | No       |         |
-| registerOutParameter(int, int)             | Yes       | No         | No       |         |
-| registerOutParameter(int, int, String)     | Yes       | No         | No       |         |
-| registerOutParameter(int, int, int)        | Yes       | No         | No       |         |
-| setAsciiStream(String, InputStream)        | No        | No         | No       |         |
-| setAsciiStream(String, InputStream, int)   | No        | No         | No       |         |
-| setAsciiStream(String, InputStream, long)  | No        | No         | No       |         |
-| setBigDecimal(String, BigDecimal)          | No        | No         | No       |         |
-| setBinaryStream(String, InputStream)       | No        | No         | No       |         |
-| setBinaryStream(String, InputStream, int)  | No        | No         | No       |         |
-| setBinaryStream(String, InputStream, long) | No        | No         | No       |         |
-| setBlob(String, Blob)                      | No        | No         | No       |         |
-| setBlob(String, InputStream)               | No        | No         | No       |         |
-| setBlob(String, InputStream, long)         | No        | No         | No       |         |
-| setBoolean(String, boolean)                | No        | No         | No       |         |
-| setByte(String, byte)                      | No        | No         | No       |         |
-| setBytes(String, byte[])                   | No        | No         | No       |         |
-| setCharacterStream(String, Reader)         | No        | No         | No       |         |
-| setCharacterStream(String, Reader, int)    | No        | No         | No       |         |
-| setCharacterStream(String, Reader, long)   | No        | No         | No       |         |
-| setClob(String, Clob)                      | No        | No         | No       |         |
-| setClob(String, Reader)                    | No        | No         | No       |         |
-| setClob(String, Reader, long)              | No        | No         | No       |         |
-| setDate(String, Date)                      | No        | No         | No       |         |
-| setDate(String, Date, Calendar)            | No        | No         | No       |         |
-| setDouble(String, double)                  | No        | No         | No       |         |
-| setFloat(String, float)                    | No        | No         | No       |         |
-| setInt(String, int)                        | No        | No         | No       |         |
-| setLong(String, long)                      | No        | No         | No       |         |
-| setNCharacterStream(String, Reader)        | No        | No         | No       |         |
-| setNCharacterStream(String, Reader, long)  | No        | No         | No       |         |
-| setNClob(String, NClob)                    | No        | No         | No       |         |
-| setNClob(String, Reader)                   | No        | No         | No       |         |
-| setNClob(String, Reader, long)             | No        | No         | No       |         |
-| setNString(String, String)                 | No        | No         | No       |         |
-| setNull(String, int)                       | No        | No         | No       |         |
-| setNull(String, int, String)               | No\*      | No         | No       |         |
-| setObject(String, Object)                  | No        | No         | No       |         |
-| setObject(String, Object, int)             | No        | No         | No       |         |
-| setObject(String, Object, int, int)        | No        | No         | No       |         |
-| setRowId(String, RowId)                    | No        | No         | No       |         |
-| setSQLXML(String, SQLXML)                  | No        | No         | No       |         |
-| setShort(String, short)                    | No        | No         | No       |         |
-| setString(String, String)                  | No        | No         | No       |         |
-| setTime(String, Time)                      | No        | No         | No       |         |
-| setTime(String, Time, Calendar)            | No        | No         | No       |         |
-| setTimestamp(String, Timestamp)            | No        | No         | No       |         |
-| setTimestamp(String, Timestamp, Calendar)  | No        | No         | No       |         |
-| setURL(String, URL)                        | No        | No         | No       |         |
-| wasNull()                                  | Yes       | No         | No       |         |
+| Method                                        | Required? | Supported? | Covered? | Details |
+| --------------------------------------------- | --------- | ---------- | -------- | ------- |
+| getArray(String)                              | No\*      | No         | No       |         |
+| getArray(int)                                 | No\*      | No         | No       |         |
+| getBigDecimal(String)                         | No        | No         | No       |         |
+| getBigDecimal(int)                            | Yes       | No         | No       |         |
+| getBigDecimal(int, int)                       | No        | No         | No       |         |
+| getBlob(String)                               | No\*      | No         | No       |         |
+| getBlob(int)                                  | No\*      | No         | No       |         |
+| getBoolean(String)                            | No        | No         | No       |         |
+| getBoolean(int)                               | Yes       | No         | No       |         |
+| getByte(String)                               | No        | No         | No       |         |
+| getByte(int)                                  | Yes       | No         | No       |         |
+| getBytes(String)                              | No        | No         | No       |         |
+| getBytes(int)                                 | Yes       | No         | No       |         |
+| getCharacterStream(String)                    | No        | No         | No       |         |
+| getCharacterStream(int)                       | Yes       | No         | No       |         |
+| getClob(String)                               | No\*      | No         | No       |         |
+| getClob(int)                                  | No\*      | No         | No       |         |
+| getDate(String)                               | No        | No         | No       |         |
+| getDate(String, Calendar)                     | No        | No         | No       |         |
+| getDate(int)                                  | Yes       | No         | No       |         |
+| getDate(int, Calendar)                        | Yes       | No         | No       |         |
+| getDouble(String)                             | No        | No         | No       |         |
+| getDouble(int)                                | Yes       | No         | No       |         |
+| getFloat(String)                              | No        | No         | No       |         |
+| getFloat(int)                                 | Yes       | No         | No       |         |
+| getInt(String)                                | No        | No         | No       |         |
+| getInt(int)                                   | Yes       | No         | No       |         |
+| getLong(String)                               | No        | No         | No       |         |
+| getLong(int)                                  | Yes       | No         | No       |         |
+| getNCharacterStream(String)                   | No\*      | No         | No       |         |
+| getNCharacterStream(int)                      | No\*      | No         | No       |         |
+| getNClob(String)                              | No\*      | No         | No       |         |
+| getNClob(int)                                 | No\*      | No         | No       |         |
+| getNString(String)                            | No\*      | No         | No       |         |
+| getNString(int)                               | No\*      | No         | No       |         |
+| getObject(String)                             | No        | No         | No       |         |
+| getObject(String, Class<T>)                   | No        | No         | No       |         |
+| getObject(String, Map<String,Class<?>>)       | No        | No         | No       |         |
+| getObject(int)                                | Yes       | No         | No       |         |
+| getObject(int, Class<T>)                      | No        | No         | No       |         |
+| getObject(int, Map<String,Class<?>>)          | No\*      | No         | No       |         |
+| getRef(String)                                | No\*      | No         | No       |         |
+| getRef(int)                                   | No\*      | No         | No       |         |
+| getRowId(String)                              | No\*      | No         | No       |         |
+| getRowId(int)                                 | No\*      | No         | No       |         |
+| getSQLXML(String)                             | No\*      | No         | No       |         |
+| getSQLXML(int)                                | No\*      | No         | No       |         |
+| getShort(String)                              | No        | No         | No       |         |
+| getShort(int)                                 | Yes       | No         | No       |         |
+| getString(String)                             | No        | No         | No       |         |
+| getString(int)                                | Yes       | No         | No       |         |
+| getTime(String)                               | No        | No         | No       |         |
+| getTime(String, Calendar)                     | No        | No         | No       |         |
+| getTime(int)                                  | Yes       | No         | No       |         |
+| getTime(int, Calendar)                        | Yes       | No         | No       |         |
+| getTimestamp(String)                          | No        | No         | No       |         |
+| getTimestamp(String, Calendar)                | No        | No         | No       |         |
+| getTimestamp(int)                             | Yes       | No         | No       |         |
+| getTimestamp(int, Calendar)                   | Yes       | No         | No       |         |
+| getURL(String)                                | No\*      | No         | No       |         |
+| getURL(int)                                   | No\*      | No         | No       |         |
+| registerOutParameter(String, int)             | No        | No         | No       |         |
+| registerOutParameter(String, int, String)     | No\*      | No         | No       |         |
+| registerOutParameter(String, int, int)        | No        | No         | No       |         |
+| registerOutParameter(String, SQLType)         | No        | No         | No       |         |
+| registerOutParameter(String, SQLType, int)    | No        | No         | No       |         |
+| registerOutParameter(String, SQLType, String) | No        | No         | No       |         |
+| registerOutParameter(int, int)                | Yes       | No         | No       |         |
+| registerOutParameter(int, int, String)        | Yes       | No         | No       |         |
+| registerOutParameter(int, int, int)           | Yes       | No         | No       |         |
+| registerOutParameter(int, SQLType)            | Yes       | No         | No       |         |
+| registerOutParameter(int, SQLType, int)       | Yes       | No         | No       |         |
+| registerOutParameter(int, SQLType, String)    | Yes       | No         | No       |         |
+| setAsciiStream(String, InputStream)           | No        | No         | No       |         |
+| setAsciiStream(String, InputStream, int)      | No        | No         | No       |         |
+| setAsciiStream(String, InputStream, long)     | No        | No         | No       |         |
+| setBigDecimal(String, BigDecimal)             | No        | No         | No       |         |
+| setBinaryStream(String, InputStream)          | No        | No         | No       |         |
+| setBinaryStream(String, InputStream, int)     | No        | No         | No       |         |
+| setBinaryStream(String, InputStream, long)    | No        | No         | No       |         |
+| setBlob(String, Blob)                         | No        | No         | No       |         |
+| setBlob(String, InputStream)                  | No        | No         | No       |         |
+| setBlob(String, InputStream, long)            | No        | No         | No       |         |
+| setBoolean(String, boolean)                   | No        | No         | No       |         |
+| setByte(String, byte)                         | No        | No         | No       |         |
+| setBytes(String, byte[])                      | No        | No         | No       |         |
+| setCharacterStream(String, Reader)            | No        | No         | No       |         |
+| setCharacterStream(String, Reader, int)       | No        | No         | No       |         |
+| setCharacterStream(String, Reader, long)      | No        | No         | No       |         |
+| setClob(String, Clob)                         | No        | No         | No       |         |
+| setClob(String, Reader)                       | No        | No         | No       |         |
+| setClob(String, Reader, long)                 | No        | No         | No       |         |
+| setDate(String, Date)                         | No        | No         | No       |         |
+| setDate(String, Date, Calendar)               | No        | No         | No       |         |
+| setDouble(String, double)                     | No        | No         | No       |         |
+| setFloat(String, float)                       | No        | No         | No       |         |
+| setInt(String, int)                           | No        | No         | No       |         |
+| setLong(String, long)                         | No        | No         | No       |         |
+| setNCharacterStream(String, Reader)           | No        | No         | No       |         |
+| setNCharacterStream(String, Reader, long)     | No        | No         | No       |         |
+| setNClob(String, NClob)                       | No        | No         | No       |         |
+| setNClob(String, Reader)                      | No        | No         | No       |         |
+| setNClob(String, Reader, long)                | No        | No         | No       |         |
+| setNString(String, String)                    | No        | No         | No       |         |
+| setNull(String, int)                          | No        | No         | No       |         |
+| setNull(String, int, String)                  | No\*      | No         | No       |         |
+| setObject(String, Object)                     | No        | No         | No       |         |
+| setObject(String, Object, int)                | No        | No         | No       |         |
+| setObject(String, Object, int, int)           | No        | No         | No       |         |
+| setObject(String, Object, SQLType)            | No        | No         | No       |         |
+| setObject(String, Object, SQLType, int)       | No        | No         | No       |         |
+| setRowId(String, RowId)                       | No        | No         | No       |         |
+| setSQLXML(String, SQLXML)                     | No        | No         | No       |         |
+| setShort(String, short)                       | No        | No         | No       |         |
+| setString(String, String)                     | No        | No         | No       |         |
+| setTime(String, Time)                         | No        | No         | No       |         |
+| setTime(String, Time, Calendar)               | No        | No         | No       |         |
+| setTimestamp(String, Timestamp)               | No        | No         | No       |         |
+| setTimestamp(String, Timestamp, Calendar)     | No        | No         | No       |         |
+| setURL(String, URL)                           | No        | No         | No       |         |
+| wasNull()                                     | Yes       | No         | No       |         |
 
 #### `java.sql.Clob` interface (optional)
 
@@ -294,7 +302,7 @@ Dev apps / Clients:
 | setString(long, String, int, int) | Yes       | No         | No       |         |
 | truncate(long)                    | Yes       | No         | No       |         |
 
-#### `java.sql.Connection` interface [outdated]
+#### `java.sql.Connection` interface
 
 > NOTE: \* is not required to implement the methods unless the driver supports the 
 > associated data type.
@@ -350,198 +358,202 @@ Dev apps / Clients:
 | setClientInfo(String, String)           | Yes       | No         | No       | [#74][#74]                    |
 | setHoldability(int)                     | Yes       | Yes        | Yes      | HOLD_CURSORS_OVER_COMMIT only |
 | setNetworkTimeout(Executor, int)        | No        | Yes        | Yes      |                               |
-| setReadOnly(boolean)                    | Yes       | Yes        | No       | dumb, but enough              |
+| setReadOnly(boolean)                    | Yes       | No         | No       |                               |
 | setSavepoint()                          | No        | No         | No       |                               |
 | setSavepoint(String)                    | No        | No         | No       |                               |
 | setSchema(String)                       | Yes       | Yes        | No       | dumb, but enough              |
 | setTransactionIsolation(int)            | Yes       | No         | No       | [#103][#103]; blocked         |
 | setTypeMap(Map<String,Class<?>>)        | No        | No         | No       |                               |
 
-#### `java.sql.DatabaseMetaData` interface [outdated]
+#### `java.sql.DatabaseMetaData` interface
 
-| Method                                                | Required? | Supported? | Covered? | Details                                             |
-| ----------------------------------------------------- | --------- | ---------- | -------- | --------------------------------------------------- |
-| allProceduresAreCallable                              | Yes       | ?          | No       | [#110][#110]                                        |
-| allTablesAreSelectable                                | Yes       | ?          | No       | [#110][#110]                                        |
-| autoCommitFailureClosesAllResultSets                  | Yes       | ?          | No       | [#112][#112]                                        |
-| dataDefinitionCausesTransactionCommit                 | Yes       | ?          | No       | [#112][#112]                                        |
-| dataDefinitionIgnoredInTransactions                   | Yes       | ?          | No       | [#112][#112]                                        |
-| deletesAreDetected                                    | Yes       | Yes        | No       |
-| doesMaxRowSizeIncludeBlobs                            | Yes       | ?          | No       | [#109][#109]                                        |
-| generatedKeyAlwaysReturned                            | Yes       | ?          | No       | [#112][#112]                                        |
-| getAttributes                                         | Yes       | Yes        | No       | dumb, but enough (until we'll add UDTs)             |
-| getBestRowIdentifier                                  | Yes       | No         | No       | [#114][#114]                                        |
-| getCatalogs                                           | Yes       | Yes        | No       |
-| getCatalogSeparator                                   | Yes       | Yes        | No       |
-| getCatalogTerm                                        | Yes       | No         | No       | [#105][#105]                                        |
-| getClientInfoProperties                               | Yes       | No         | No       | [#74][#74]                                          |
-| getColumnPrivileges                                   | Yes       | No         | No       | [#115][#115]                                        |
-| getColumns                                            | Yes       | Yes        | Yes      |
-| getConnection                                         | Yes       | Yes        | No       |
-| getCrossReference                                     | Yes       | No         | No       | [#116][#116]                                        |
-| getDatabaseMajorVersion                               | Yes       | No         | No       | [#106][#106]                                        |
-| getDatabaseMinorVersion                               | Yes       | No         | No       | [#106][#106]                                        |
-| getDatabaseProductName                                | Yes       | Yes        | No       | [#106][#106]                                        |
-| getDatabaseProductVersion                             | Yes       | Yes        | No       | [#106][#106]                                        |
-| getDefaultTransactionIsolation                        | Yes       | No         | No       | [#103][#103]; blocked                               |
-| getDriverMajorVersion                                 | Yes       | Yes        | No       |
-| getDriverMinorVersion                                 | Yes       | Yes        | No       |
-| getDriverName                                         | Yes       | Yes        | No       |
-| getDriverVersion                                      | Yes       | Yes        | No       |
-| getExportedKeys                                       | Yes       | No         | No       | [#116][#116]                                        |
-| getExtraNameCharacters                                | Yes       | No         | No       | [#105][#105]                                        |
-| getFunctionColumns                                    | Yes       | No         | No       | [#118][#118]                                        |
-| getFunctions                                          | Yes       | No         | No       | [#104][#104]                                        |
-| getIdentifierQuoteString                              | Yes       | No         | No       | [#105][#105]                                        |
-| getImportedKeys                                       | Yes       | No         | No       | [#116][#116]                                        |
-| getIndexInfo                                          | Yes       | No         | No       | [#117][#117]                                        |
-| getJDBCMajorVersion                                   | Yes       | Yes        | No       | [#106][#106]                                        |
-| getJDBCMinorVersion                                   | Yes       | Yes        | No       | [#106][#106]                                        |
-| getMaxBinaryLiteralLength                             | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxCatalogNameLength                               | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxCharLiteralLength                               | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxColumnNameLength                                | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxColumnsInGroupBy                                | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxColumnsInIndex                                  | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxColumnsInOrderBy                                | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxColumnsInSelect                                 | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxColumnsInTable                                  | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxConnections                                     | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxCursorNameLength                                | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxIndexLength                                     | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxLogicalLobSize                                  | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxProcedureNameLength                             | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxRowSize                                         | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxSchemaNameLength                                | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxStatementLength                                 | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxStatements                                      | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxTableNameLength                                 | Yes       | No         | No       | [#105][#105]                                        |
-| getMaxTablesInSelect                                  | Yes       | No         | No       | [#109][#109]                                        |
-| getMaxUserNameLength                                  | Yes       | No         | No       | [#105][#105]                                        |
-| getNumericFunctions                                   | Yes       | No         | No       | [#82][#82]                                          |
-| getPrimaryKeys                                        | Yes       | Yes        | Yes      |
-| getProcedureColumns                                   | Yes       | No         | No       | [#118][#118]                                        |
-| getProcedures                                         | Yes       | No         | No       | [#104][#104]                                        |
-| getProcedureTerm                                      | Yes       | No         | No       | [#105][#105]                                        |
-| getPseudoColumns                                      | Yes       | Yes        | No       | dumb, but enough                                    |
-| getResultSetHoldability                               | Yes       | Yes        | Yes      |
-| getRowIdLifetime                                      | Yes       | Yes        | No       |
-| getSchemas()                                          | Yes       | Yes        | No       |
-| getSchemas(catalog, schemaPattern)                    | Yes       | Yes        | No       |
-| getSchemaTerm                                         | Yes       | No         | No       | [#105][#105]                                        |
-| getSearchStringEscape                                 | Yes       | No         | No       | [#105][#105]                                        |
-| getSQLKeywords                                        | Yes       | No         | No       | [#105][#105]                                        |
-| getSQLStateType                                       | Yes       | No         | No       | [#119][#119]                                        |
-| getStringFunctions                                    | Yes       | No         | No       | [#82][#82]                                          |
-| getSuperTables                                        | Yes       | Yes        | No       | dumb, but enough (until we'll add structured types) |
-| getSuperTypes                                         | Yes       | Yes        | No       | dumb, but enough (until we'll add structured types) |
-| getSystemFunctions                                    | Yes       | No         | No       | [#82][#82]                                          |
-| getTablePrivileges                                    | Yes       | No         | No       | [#115][#115]                                        |
-| getTables                                             | Yes       | Yes        | Yes      |
-| getTableTypes                                         | Yes       | No         | No       | [#107][#107]                                        |
-| getTimeDateFunctions                                  | Yes       | No         | No       | [#82][#82]                                          |
-| getTypeInfo                                           | Yes       | No         | No       | [#113][#113]                                        |
-| getUDTs                                               | Yes       | Yes        | No       | dumb, but enough                                    |
-| getURL                                                | Yes       | Yes        | No       |
-| getUserName                                           | Yes       | Yes        | No       |
-| getVersionColumns                                     | Yes       | Yes        | No       |
-| insertsAreDetected                                    | Yes       | Yes        | No       |
-| isCatalogAtStart                                      | Yes       | Yes        | No       |
-| isReadOnly                                            | Yes       | Yes        | No       | dumb, but enough                                    |
-| locatorsUpdateCopy                                    | Yes       | Yes        | No       |
-| nullPlusNonNullIsNull                                 | Yes       | Yes        | No       |
-| nullsAreSortedAtEnd                                   | Yes       | No         | No       | [#120][#120]                                        |
-| nullsAreSortedAtStart                                 | Yes       | No         | No       | [#120][#120]                                        |
-| nullsAreSortedHigh                                    | Yes       | No         | No       | [#120][#120]                                        |
-| nullsAreSortedLow                                     | Yes       | No         | No       | [#120][#120]                                        |
-| othersDeletesAreVisible                               | Yes       | Yes        | No       |
-| othersInsertsAreVisible                               | Yes       | Yes        | No       |
-| othersUpdatesAreVisible                               | Yes       | Yes        | No       |
-| ownDeletesAreVisible                                  | Yes       | Yes        | No       |
-| ownInsertsAreVisible                                  | Yes       | Yes        | No       |
-| ownUpdatesAreVisible                                  | Yes       | Yes        | No       |
-| storesLowerCaseIdentifiers                            | Yes       | Yes        | No       | [#105][#105]                                        |
-| storesLowerCaseQuotedIdentifiers                      | Yes       | Yes        | No       | [#105][#105]                                        |
-| storesMixedCaseIdentifiers                            | Yes       | No         | No       | [#105][#105]                                        |
-| storesMixedCaseQuotedIdentifiers                      | Yes       | Yes        | No       | [#105][#105]                                        |
-| storesUpperCaseIdentifiers                            | Yes       | No         | No       | [#105][#105]                                        |
-| storesUpperCaseQuotedIdentifiers                      | Yes       | Yes        | No       | [#105][#105]                                        |
-| supportsAlterTableWithAddColumn                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsAlterTableWithDropColumn                      | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsANSI92EntryLevelSQL                           | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsANSI92FullSQL                                 | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsANSI92IntermediateSQL                         | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsBatchUpdates                                  | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCatalogsInDataManipulation                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCatalogsInIndexDefinitions                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCatalogsInPrivilegeDefinitions                | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCatalogsInProcedureCalls                      | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCatalogsInTableDefinitions                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsColumnAliasing                                | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsConvert                                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsConvert                                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCoreSQLGrammar                                | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsCorrelatedSubqueries                          | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsDataDefinitionAndDataManipulationTransactions | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsDataManipulationTransactionsOnly              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsDifferentTableCorrelationNames                | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsExpressionsInOrderBy                          | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsExtendedSQLGrammar                            | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsFullOuterJoins                                | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsGetGeneratedKeys                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsGroupBy                                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsGroupByBeyondSelect                           | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsGroupByUnrelated                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsIntegrityEnhancementFacility                  | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsLikeEscapeClause                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsLimitedOuterJoins                             | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsMinimumSQLGrammar                             | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsMixedCaseIdentifiers                          | Yes       | No         | No       | [#105][#105] + [#108][#108]                         |
-| supportsMixedCaseQuotedIdentifiers                    | Yes       | No         | No       | [#105][#105] + [#108][#108]                         |
-| supportsMultipleOpenResults                           | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsMultipleResultSets                            | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsMultipleTransactions                          | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsNamedParameters                               | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsNonNullableColumns                            | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsOpenCursorsAcrossCommit                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsOpenCursorsAcrossRollback                     | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsOpenStatementsAcrossCommit                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsOpenStatementsAcrossRollback                  | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsOrderByUnrelated                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsOuterJoins                                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsPositionedDelete                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsPositionedUpdate                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsRefCursors                                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsResultSetConcurrency                          | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsResultSetHoldability                          | Yes       | Yes        | Yes      |
-| supportsResultSetType                                 | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSavepoints                                    | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSchemasInDataManipulation                     | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSchemasInIndexDefinitions                     | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSchemasInPrivilegeDefinitions                 | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSchemasInProcedureCalls                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSchemasInTableDefinitions                     | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSelectForUpdate                               | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsStatementPooling                              | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsStoredFunctionsUsingCallSyntax                | Yes       | No         | No       | [#82][#82] + [#108][#108]                           |
-| supportsStoredProcedures                              | Yes       | No         | No       | [#82][#82] + [#108][#108]                           |
-| supportsSubqueriesInComparisons                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSubqueriesInExists                            | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSubqueriesInIns                               | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsSubqueriesInQuantifieds                       | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsTableCorrelationNames                         | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsTransactionIsolationLevel                     | Yes       | No         | No       | [#103][#103] + [#108][#108]; blocked                |
-| supportsTransactions                                  | Yes       | No         | No       | [#63][#63] + [#108][#108]; blocked                  |
-| supportsUnion                                         | Yes       | ?          | No       | [#108][#108]                                        |
-| supportsUnionAll                                      | Yes       | ?          | No       | [#108][#108]                                        |
-| updatesAreDetected                                    | Yes       | Yes        | No       |
-| usesLocalFilePerTable                                 | Yes       | Yes        | No       |
-| usesLocalFiles                                        | Yes       | Yes        | No       |
+| Method                                                     | Required? | Supported? | Covered? | Details                                             |
+| ---------------------------------------------------------- | --------- | ---------- | -------- | --------------------------------------------------- |
+| allProceduresAreCallable()                                 | Yes       | No         | No       | [#110][#110]                                        |
+| allTablesAreSelectable()                                   | Yes       | No         | No       | [#110][#110]                                        |
+| autoCommitFailureClosesAllResultSets()                     | Yes       | No         | No       | [#112][#112]                                        |
+| dataDefinitionCausesTransactionCommit()                    | Yes       | No         | No       | [#112][#112]                                        |
+| dataDefinitionIgnoredInTransactions()                      | Yes       | No         | No       | [#112][#112]                                        |
+| deletesAreDetected(int)                                    | Yes       | Yes        | Yes      |                                                     |
+| doesMaxRowSizeIncludeBlobs()                               | Yes       | No         | No       | [#109][#109]                                        |
+| generatedKeyAlwaysReturned()                               | Yes       | No         | No       | [#112][#112]                                        |
+| getAttributes(String, String, String, String)              | Yes       | Yes        | No       | dumb, but enough (until we'll add UDTs)             |
+| getBestRowIdentifier(String, String, String, int, boolean) | Yes       | No         | No       | [#114][#114]                                        |
+| getCatalogSeparator()                                      | Yes       | Yes        | No       |                                                     |
+| getCatalogTerm()                                           | Yes       | Yes        | No       |                                                     |
+| getCatalogs()                                              | Yes       | No         | No       | [#105][#105]                                        |
+| getClientInfoProperties()                                  | Yes       | No         | No       | [#74][#74]                                          |
+| getColumnPrivileges(String, String, String, String)        | Yes       | No         | No       | [#115][#115]                                        |
+| getColumns(String, String, String, String)                 | Yes       | Yes        | Yes      |                                                     |
+| getConnection()                                            | Yes       | Yes        | No       |                                                     |
+| getCrossReference(String x 6)                              | Yes       | No         | No       | [#116][#116]                                        |
+| getDatabaseMajorVersion()                                  | Yes       | No         | No       | [#106][#106]                                        |
+| getDatabaseMinorVersion()                                  | Yes       | No         | No       | [#106][#106]                                        |
+| getDatabaseProductName()                                   | Yes       | Yes        | No       | [#106][#106]                                        |
+| getDatabaseProductVersion()                                | Yes       | Yes        | No       | [#106][#106]                                        |
+| getDefaultTransactionIsolation()                           | Yes       | No         | No       | [#103][#103]; blocked                               |
+| getDriverMajorVersion()                                    | Yes       | Yes        | No       |                                                     |
+| getDriverMinorVersion()                                    | Yes       | Yes        | No       |                                                     |
+| getDriverName()                                            | Yes       | Yes        | No       |                                                     |
+| getDriverVersion()                                         | Yes       | Yes        | No       |                                                     |
+| getExportedKeys(String, String, String)                    | Yes       | No         | No       | [#116][#116]                                        |
+| getExtraNameCharacters()                                   | Yes       | No         | No       | [#105][#105]                                        |
+| getFunctionColumns(String, String, String, String)         | Yes       | No         | No       | [#118][#118]                                        |
+| getFunctions(String, String, String)                       | Yes       | No         | No       | [#104][#104]                                        |
+| getIdentifierQuoteString()                                 | Yes       | No         | No       | [#105][#105]                                        |
+| getImportedKeys(String, String, String)                    | Yes       | No         | No       | [#116][#116]                                        |
+| getIndexInfo(String, String, String, boolean, boolean)     | Yes       | No         | No       | [#117][#117]                                        |
+| getJDBCMajorVersion()                                      | Yes       | Yes        | No       | [#106][#106]                                        |
+| getJDBCMinorVersion()                                      | Yes       | Yes        | No       | [#106][#106]                                        |
+| getMaxBinaryLiteralLength()                                | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxCatalogNameLength()                                  | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxCharLiteralLength()                                  | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxColumnNameLength()                                   | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxColumnsInGroupBy()                                   | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxColumnsInIndex()                                     | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxColumnsInOrderBy()                                   | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxColumnsInSelect()                                    | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxColumnsInTable()                                     | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxConnections()                                        | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxCursorNameLength()                                   | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxIndexLength()                                        | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxLogicalLobSize()                                     | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxProcedureNameLength()                                | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxRowSize()                                            | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxSchemaNameLength()                                   | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxStatementLength()                                    | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxStatements()                                         | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxTableNameLength()                                    | Yes       | No         | No       | [#105][#105]                                        |
+| getMaxTablesInSelect()                                     | Yes       | No         | No       | [#109][#109]                                        |
+| getMaxUserNameLength()                                     | Yes       | No         | No       | [#105][#105]                                        |
+| getNumericFunctions()                                      | Yes       | No         | No       | [#82][#82]                                          |
+| getPrimaryKeys(String, String, String)                     | Yes       | Yes        | Yes      |                                                     |
+| getProcedureColumns(String, String, String, String)        | Yes       | No         | No       | [#118][#118]                                        |
+| getProcedureTerm()                                         | Yes       | No         | No       | [#104][#104]                                        |
+| getProcedures(String, String, String)                      | Yes       | No         | No       | [#105][#105]                                        |
+| getPseudoColumns(String, String, String, String)           | Yes       | Yes        | No       | dumb, but enough                                    |
+| getResultSetHoldability()                                  | Yes       | Yes        | Yes      |                                                     |
+| getRowIdLifetime()                                         | Yes       | Yes        | No       |                                                     |
+| getSQLKeywords()()                                         | Yes       | Yes        | No       |                                                     |
+| getSQLStateType()                                          | Yes       | Yes        | No       |                                                     |
+| getSchemaTerm()                                            | Yes       | No         | No       | [#105][#105]                                        |
+| getSchemas()                                               | Yes       | No         | No       | [#105][#105]                                        |
+| getSchemas(String, String)                                 | Yes       | No         | No       | [#105][#105]                                        |
+| getSearchStringEscape()                                    | Yes       | No         | No       | [#119][#119]                                        |
+| getStringFunctions()                                       | Yes       | No         | No       | [#82][#82]                                          |
+| getSuperTables(String, String, String)                     | Yes       | Yes        | No       | dumb, but enough (until we'll add structured types) |
+| getSuperTypes(String, String, String)                      | Yes       | Yes        | No       | dumb, but enough (until we'll add structured types) |
+| getSystemFunctions()                                       | Yes       | No         | No       | [#82][#82]                                          |
+| getTablePrivileges(String, String, String)                 | Yes       | No         | No       | [#115][#115]                                        |
+| getTableTypes()                                            | Yes       | Yes        | Yes      |                                                     |
+| getTables(String, String, String, String[])                | Yes       | No         | No       | [#107][#107]                                        |
+| getTimeDateFunctions()                                     | Yes       | No         | No       | [#82][#82]                                          |
+| getTypeInfo()                                              | Yes       | No         | No       | [#113][#113]                                        |
+| getUDTs(String, String, String, int[])                     | Yes       | Yes        | No       | dumb, but enough                                    |
+| getURL()                                                   | Yes       | Yes        | No       |                                                     |
+| getUserName()                                              | Yes       | Yes        | No       |                                                     |
+| getVersionColumns(String, String, String)                  | Yes       | Yes        | No       |                                                     |
+| insertsAreDetected(int)                                    | Yes       | Yes        | Yes      |                                                     |
+| isCatalogAtStart()                                         | Yes       | Yes        | No       |                                                     |
+| isReadOnly()                                               | Yes       | Yes        | No       | dumb, but enough                                    |
+| locatorsUpdateCopy()                                       | Yes       | Yes        | No       |                                                     |
+| nullPlusNonNullIsNull()                                    | Yes       | Yes        | No       |                                                     |
+| nullsAreSortedAtEnd()                                      | Yes       | Yes        | Yes      |                                                     |
+| nullsAreSortedAtStart()                                    | Yes       | Yes        | Yes      |                                                     |
+| nullsAreSortedHigh()                                       | Yes       | Yes        | Yes      |                                                     |
+| nullsAreSortedLow()                                        | Yes       | Yes        | Yes      |                                                     |
+| othersDeletesAreVisible(int)                               | Yes       | Yes        | Yes      |                                                     |
+| othersInsertsAreVisible(int)                               | Yes       | Yes        | Yes      |                                                     |
+| othersUpdatesAreVisible(int)                               | Yes       | Yes        | Yes      |                                                     |
+| ownDeletesAreVisible(int)                                  | Yes       | Yes        | Yes      |                                                     |
+| ownInsertsAreVisible(int)                                  | Yes       | Yes        | Yes      |                                                     |
+| ownUpdatesAreVisible(int)                                  | Yes       | Yes        | Yes      |                                                     |
+| storesLowerCaseIdentifiers()                               | Yes       | Yes        | No       | [#105][#105]                                        |
+| storesLowerCaseQuotedIdentifiers()                         | Yes       | Yes        | No       | [#105][#105]                                        |
+| storesMixedCaseIdentifiers()                               | Yes       | No         | No       | [#105][#105]                                        |
+| storesMixedCaseQuotedIdentifiers()                         | Yes       | Yes        | No       | [#105][#105]                                        |
+| storesUpperCaseIdentifiers()                               | Yes       | No         | No       | [#105][#105]                                        |
+| storesUpperCaseQuotedIdentifiers()                         | Yes       | Yes        | No       | [#105][#105]                                        |
+| supportsANSI92EntryLevelSQL()                              | Yes       | No         | No       | [#108][#108]                                        |
+| supportsANSI92FullSQL()                                    | Yes       | No         | No       | [#108][#108]                                        |
+| supportsANSI92IntermediateSQL()                            | Yes       | No         | No       | [#108][#108]                                        |
+| supportsAlterTableWithAddColumn()                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsAlterTableWithDropColumn()                         | Yes       | No         | No       | [#108][#108]                                        |
+| supportsBatchUpdates()                                     | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCatalogsInDataManipulation()                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCatalogsInIndexDefinitions()                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCatalogsInPrivilegeDefinitions()                   | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCatalogsInProcedureCalls()                         | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCatalogsInTableDefinitions()                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsColumnAliasing()                                   | Yes       | No         | No       | [#108][#108]                                        |
+| supportsConvert()                                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsConvert(int fromType, int toType)                  | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCoreSQLGrammar()                                   | Yes       | No         | No       | [#108][#108]                                        |
+| supportsCorrelatedSubqueries()                             | Yes       | No         | No       | [#108][#108]                                        |
+| supportsDataDefinitionAndDataManipulationTransactions()    | Yes       | No         | No       | [#108][#108]                                        |
+| supportsDataManipulationTransactionsOnly()                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsDifferentTableCorrelationNames()                   | Yes       | No         | No       | [#108][#108]                                        |
+| supportsExpressionsInOrderBy()                             | Yes       | No         | No       | [#108][#108]                                        |
+| supportsExtendedSQLGrammar()                               | Yes       | No         | No       | [#108][#108]                                        |
+| supportsFullOuterJoins()                                   | Yes       | No         | No       | [#108][#108]                                        |
+| supportsGetGeneratedKeys()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsGroupBy()                                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsGroupByBeyondSelect()                              | Yes       | No         | No       | [#108][#108]                                        |
+| supportsGroupByUnrelated()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsIntegrityEnhancementFacility()                     | Yes       | No         | No       | [#108][#108]                                        |
+| supportsLikeEscapeClause()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsLimitedOuterJoins()                                | Yes       | No         | No       | [#108][#108]                                        |
+| supportsMinimumSQLGrammar()                                | Yes       | No         | No       | [#108][#108]                                        |
+| supportsMixedCaseIdentifiers()                             | Yes       | No         | No       | [#105][#105] + [#108][#108]                         |
+| supportsMixedCaseQuotedIdentifiers()                       | Yes       | No         | No       | [#105][#105] + [#108][#108]                         |
+| supportsMultipleOpenResults()                              | Yes       | No         | No       | [#108][#108]                                        |
+| supportsMultipleResultSets()                               | Yes       | No         | No       | [#108][#108]                                        |
+| supportsMultipleTransactions()                             | Yes       | No         | No       | [#108][#108]                                        |
+| supportsNamedParameters()                                  | Yes       | No         | No       | [#108][#108]                                        |
+| supportsNonNullableColumns()                               | Yes       | No         | No       | [#108][#108]                                        |
+| supportsOpenCursorsAcrossCommit()                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsOpenCursorsAcrossRollback()                        | Yes       | No         | No       | [#108][#108]                                        |
+| supportsOpenStatementsAcrossCommit()                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsOpenStatementsAcrossRollback()                     | Yes       | No         | No       | [#108][#108]                                        |
+| supportsOrderByUnrelated()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsOuterJoins()                                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsPositionedDelete()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsPositionedUpdate()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsRefCursors()                                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsResultSetConcurrency(int, int)                     | Yes       | Yes        | Yes      | [#108][#108]                                        |
+| supportsResultSetHoldability(int)                          | Yes       | Yes        | Yes      |                                                     |
+| supportsResultSetType(int)                                 | Yes       | Yes        | Yes      |                                                     |
+| supportsSavepoints()                                       | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSchemasInDataManipulation()                        | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSchemasInIndexDefinitions()                        | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSchemasInPrivilegeDefinitions()                    | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSchemasInProcedureCalls()                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSchemasInTableDefinitions()                        | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSelectForUpdate()                                  | Yes       | No         | No       | [#108][#108]                                        |
+| supportsStatementPooling()                                 | Yes       | No         | No       | [#108][#108]                                        |
+| supportsStoredFunctionsUsingCallSyntax()                   | Yes       | No         | No       | [#82][#82] + [#108][#108]                           |
+| supportsStoredProcedures()                                 | Yes       | No         | No       | [#82][#82] + [#108][#108]                           |
+| supportsSubqueriesInComparisons()                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSubqueriesInExists()                               | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSubqueriesInIns()                                  | Yes       | No         | No       | [#108][#108]                                        |
+| supportsSubqueriesInQuantifieds()                          | Yes       | No         | No       | [#108][#108]                                        |
+| supportsTableCorrelationNames()                            | Yes       | No         | No       | [#108][#108]                                        |
+| supportsTransactionIsolationLevel(int)                     | Yes       | No         | No       | [#103][#103] + [#108][#108]; blocked                |
+| supportsTransactions()                                     | Yes       | No         | No       | [#63][#63] + [#108][#108]; blocked                  |
+| supportsUnion()                                            | Yes       | No         | No       | [#108][#108]                                        |
+| supportsUnionAll()                                         | Yes       | No         | No       | [#108][#108]                                        |
+| updatesAreDetected(int)                                    | Yes       | Yes        | Yes      |                                                     |
+| usesLocalFilePerTable()                                    | Yes       | Yes        | No       |                                                     |
+| usesLocalFiles()                                           | Yes       | Yes        | No       |                                                     |
 
 #### `java.sql.Driver` interface
 
+> NOTE: \* implementation must contain a static initializer that will be called
+> when the driver is loaded and automatically register an instance of the driver.
+
 | Method                              | Required? | Supported? | Covered? | Details |
 | ----------------------------------- | --------- | ---------- | -------- | ------- |
+| static { }                          | Yes\*     | Yes        | Yes      |         |
 | acceptsURL(String)                  | Yes       | Yes        | No       |         |
 | connect(String, Properties)         | Yes       | Yes        | Yes      |         |
 | getMajorVersion()                   | Yes       | Yes        | No       | dumb    |
@@ -605,6 +617,7 @@ Dev apps / Clients:
 | clearParameters()                       | Yes       | Yes        | No       |                     |
 | execute()                               | Yes       | Yes        | Yes      |                     |
 | executeQuery()                          | Yes       | Yes        | Yes      |                     |
+| executeLargeUpdate()                    | No        | No         | No       |                     |
 | executeUpdate()                         | Yes       | Yes        | Yes      |                     |
 | getMetaData()                           | No        | Yes        | No       |                     |
 | getParameterMetaData()                  | Yes       | No         | No       |                     |
@@ -643,6 +656,8 @@ Dev apps / Clients:
 | setNull(int, int)                       | Yes       | Yes        | No       |                     |
 | setNull(int, int, String)               | No\*      | Yes        | No       |                     |
 | setObject(int, Object)                  | Yes       | Yes        | No       |                     |
+| setObject(int, Object, SQLType)         | Yes       | No         | No       |                     |
+| setObject(int, Object, SQLType, int)    | Yes       | No         | No       |                     |
 | setObject(int, Object, int)             | Yes       | Yes        | No       | type is ignored     |
 | setObject(int, Object, int, int)        | Yes       | Yes        | No       | length is ignored   |
 | setRef(int, Ref)                        | No\*      | No         | No       |                     |
@@ -669,7 +684,7 @@ Dev apps / Clients:
 | getObject(Map<String,Class<?>>) | Yes       | No         | No       |         |
 | setObject(Object)               | Yes       | No         | No       |         |
 
-#### `java.sql.ResultSet` interface [outdated]
+#### `java.sql.ResultSet` interface
 
 > NOTE: \* is not required to implement the methods unless the driver supports the 
 > associated data type.
@@ -680,197 +695,201 @@ Dev apps / Clients:
 > NOTE: \*\*\* is not required to implement the methods unless driver supports a `ResultSet`
 > type of `TYPE_SCROLL_SENSITIVE` or `TYPE_SCROLL_INSENSITIVE`
 
-| Method                                        | Required? | Supported? | Covered? | Details |
-| --------------------------------------------- | --------- | ---------- | -------- | ------- |
-| absolute(int)                                 | No\*\*\*  | No         | No       |         |
-| afterLast()                                   | No\*\*\*  | No         | No       |         |
-| beforeFirst()                                 | No\*\*\*  | No         | No       |         |
-| cancelRowUpdates()                            | No\*\*    | No         | No       |         |
-| clearWarnings()                               | Yes       | No         | No       |         |
-| close()                                       | Yes       | No         | No       |         |
-| deleteRow()                                   | No\*\*    | No         | No       |         |
-| findColumn(String)                            | Yes       | No         | No       |         |
-| first()                                       | No\*\*\*  | No         | No       |         |
-| getArray(String)                              | No\*      | No         | No       |         |
-| getArray(int)                                 | No\*      | No         | No       |         |
-| getAsciiStream(String)                        | Yes       | No         | No       |         |
-| getAsciiStream(int)                           | Yes       | No         | No       |         |
-| getBigDecimal(String)                         | Yes       | No         | No       |         |
-| getBigDecimal(String, int)                    | No        | No         | No       |         |
-| getBigDecimal(int)                            | Yes       | No         | No       |         |
-| getBigDecimal(int, int)                       | No        | No         | No       |         |
-| getBinaryStream(String)                       | Yes       | No         | No       |         |
-| getBinaryStream(int)                          | Yes       | No         | No       |         |
-| getBlob(String)                               | No\*      | No         | No       |         |
-| getBlob(int)                                  | No\*      | No         | No       |         |
-| getBoolean(String)                            | Yes       | No         | No       |         |
-| getBoolean(int)                               | Yes       | No         | No       |         |
-| getByte(String)                               | Yes       | No         | No       |         |
-| getByte(int)                                  | Yes       | No         | No       |         |
-| getBytes(String)                              | Yes       | No         | No       |         |
-| getBytes(int)                                 | Yes       | No         | No       |         |
-| getCharacterStream(String)                    | Yes       | No         | No       |         |
-| getCharacterStream(int)                       | Yes       | No         | No       |         |
-| getClob(String)                               | No\*      | No         | No       |         |
-| getClob(int)                                  | No\*      | No         | No       |         |
-| getConcurrency()                              | Yes       | No         | No       |         |
-| getCursorName()                               | No        | No         | No       |         |
-| getDate(String)                               | Yes       | No         | No       |         |
-| getDate(String, Calendar)                     | Yes       | No         | No       |         |
-| getDate(int)                                  | Yes       | No         | No       |         |
-| getDate(int, Calendar)                        | Yes       | No         | No       |         |
-| getDouble(String)                             | Yes       | No         | No       |         |
-| getDouble(int)                                | Yes       | No         | No       |         |
-| getFetchDirection()                           | Yes       | No         | No       |         |
-| getFetchSize()                                | Yes       | No         | No       |         |
-| getFloat(String)                              | Yes       | No         | No       |         |
-| getFloat(int)                                 | Yes       | No         | No       |         |
-| getHoldability()                              | Yes       | No         | No       |         |
-| getInt(String)                                | Yes       | No         | No       |         |
-| getInt(int)                                   | Yes       | No         | No       |         |
-| getLong(String)                               | Yes       | No         | No       |         |
-| getLong(int)                                  | Yes       | No         | No       |         |
-| getMetaData()                                 | Yes       | No         | No       |         |
-| getNCharacterStream(String)                   | No\*      | No         | No       |         |
-| getNCharacterStream(int)                      | No\*      | No         | No       |         |
-| getNClob(String)                              | No\*      | No         | No       |         |
-| getNClob(int)                                 | No\*      | No         | No       |         |
-| getNString(String)                            | No\*      | No         | No       |         |
-| getNString(int)                               | No\*      | No         | No       |         |
-| getObject(String)                             | Yes       | No         | No       |         |
-| getObject(String, Class<T>)                   | No        | No         | No       |         |
-| getObject(String, Map<String,Class<?>>)       | No\*      | No         | No       |         |
-| getObject(int)                                | Yes       | No         | No       |         |
-| getObject(int, Class<T> type)                 | No        | No         | No       |         |
-| getObject(int, Map<String,Class<?>>)          | No\*      | No         | No       |         |
-| getRef(String)                                | No\*      | No         | No       |         |
-| getRef(int)                                   | No\*      | No         | No       |         |
-| getRow()                                      | No        | No         | No       |         |
-| getRowId(String)                              | No\*      | No         | No       |         |
-| getRowId(int)                                 | No\*      | No         | No       |         |
-| getSQLXML(String)                             | No\*      | No         | No       |         |
-| getSQLXML(int)                                | No\*      | No         | No       |         |
-| getShort(String)                              | Yes       | No         | No       |         |
-| getShort(int)                                 | Yes       | No         | No       |         |
-| getStatement()                                | Yes       | No         | No       |         |
-| getString(String)                             | Yes       | No         | No       |         |
-| getString(int)                                | Yes       | No         | No       |         |
-| getTime(String)                               | Yes       | No         | No       |         |
-| getTime(String, Calendar)                     | Yes       | No         | No       |         |
-| getTime(int)                                  | Yes       | No         | No       |         |
-| getTime(int, Calendar)                        | Yes       | No         | No       |         |
-| getTimestamp(String)                          | Yes       | No         | No       |         |
-| getTimestamp(String, Calendar)                | Yes       | No         | No       |         |
-| getTimestamp(int)                             | Yes       | No         | No       |         |
-| getTimestamp(int, Calendar)                   | Yes       | No         | No       |         |
-| getType()                                     | Yes       | No         | No       |         |
-| getURL(String)                                | No\*      | No         | No       |         |
-| getURL(int)                                   | No\*      | No         | No       |         |
-| getUnicodeStream(String)                      | No        | No         | No       |         |
-| getUnicodeStream(int)                         | No        | No         | No       |         |
-| getWarnings()                                 | Yes       | No         | No       |         |
-| insertRow()                                   | No        | No         | No       |         |
-| isAfterLast()                                 | No\*\*\*  | No         | No       |         |
-| isBeforeFirst()                               | No\*\*\*  | No         | No       |         |
-| isClosed()                                    | Yes       | No         | No       |         |
-| isFirst()                                     | No\*\*\*  | No         | No       |         |
-| isLast()                                      | No\*\*\*  | No         | No       |         |
-| last()                                        | No\*\*\*  | No         | No       |         |
-| moveToCurrentRow()                            | No        | No         | No       |         |
-| moveToInsertRow()                             | No        | No         | No       |         |
-| next()                                        | Yes       | No         | No       |         |
-| previous()                                    | No\*\*\*  | No         | No       |         |
-| refreshRow()                                  | No        | No         | No       |         |
-| relative(int)                                 | No\*\*\*  | No         | No       |         |
-| rowDeleted()                                  | No\*\*    | No         | No       |         |
-| rowInserted()                                 | No        | No         | No       |         |
-| rowUpdated()                                  | No\*\*    | No         | No       |         |
-| setFetchDirection(int)                        | Yes       | No         | No       |         |
-| setFetchSize(int)                             | Yes       | No         | No       |         |
-| updateArray(String, Array)                    | No\*\*    | No         | No       |         |
-| updateArray(int, Array)                       | No\*\*    | No         | No       |         |
-| updateAsciiStream(String, InputStream)        | No\*\*    | No         | No       |         |
-| updateAsciiStream(String, InputStream, int)   | No\*\*    | No         | No       |         |
-| updateAsciiStream(String, InputStream, long)  | No\*\*    | No         | No       |         |
-| updateAsciiStream(int, InputStream)           | No\*\*    | No         | No       |         |
-| updateAsciiStream(int, InputStream, int)      | No\*\*    | No         | No       |         |
-| updateAsciiStream(int, InputStream, long)     | No\*\*    | No         | No       |         |
-| updateBigDecimal(String, BigDecimal)          | No\*\*    | No         | No       |         |
-| updateBigDecimal(int, BigDecimal)             | No\*\*    | No         | No       |         |
-| updateBinaryStream(String, InputStream)       | No\*\*    | No         | No       |         |
-| updateBinaryStream(String, InputStream, int)  | No\*\*    | No         | No       |         |
-| updateBinaryStream(String, InputStream, long) | No\*\*    | No         | No       |         |
-| updateBinaryStream(int, InputStream)          | No\*\*    | No         | No       |         |
-| updateBinaryStream(int, InputStream, int)     | No\*\*    | No         | No       |         |
-| updateBinaryStream(int, InputStream, long)    | No\*\*    | No         | No       |         |
-| updateBlob(String, Blob)                      | No\*\*    | No         | No       |         |
-| updateBlob(String, InputStream)               | No\*\*    | No         | No       |         |
-| updateBlob(String, InputStream, long)         | No\*\*    | No         | No       |         |
-| updateBlob(int, Blob)                         | No\*\*    | No         | No       |         |
-| updateBlob(int, InputStream)                  | No\*\*    | No         | No       |         |
-| updateBlob(int, InputStream, long)            | No\*\*    | No         | No       |         |
-| updateBoolean(String, boolean)                | No\*\*    | No         | No       |         |
-| updateBoolean(int, boolean)                   | No\*\*    | No         | No       |         |
-| updateByte(String, byte)                      | No\*\*    | No         | No       |         |
-| updateByte(int, byte)                         | No\*\*    | No         | No       |         |
-| updateBytes(String, byte[])                   | No\*\*    | No         | No       |         |
-| updateBytes(int, byte[])                      | No\*\*    | No         | No       |         |
-| updateCharacterStream(String, Reader)         | No\*\*    | No         | No       |         |
-| updateCharacterStream(String, Reader, int)    | No\*\*    | No         | No       |         |
-| updateCharacterStream(String, Reader, long)   | No\*\*    | No         | No       |         |
-| updateCharacterStream(int, Reader)            | No\*\*    | No         | No       |         |
-| updateCharacterStream(int, Reader, int)       | No\*\*    | No         | No       |         |
-| updateCharacterStream(int, Reader, long)      | No\*\*    | No         | No       |         |
-| updateClob(String, Clob)                      | No\*\*    | No         | No       |         |
-| updateClob(String, Reader)                    | No\*\*    | No         | No       |         |
-| updateClob(String, Reader, long)              | No\*\*    | No         | No       |         |
-| updateClob(int, Clob)                         | No\*\*    | No         | No       |         |
-| updateClob(int, Reader)                       | No\*\*    | No         | No       |         |
-| updateClob(int, Reader, long)                 | No\*\*    | No         | No       |         |
-| updateDate(String, Date)                      | No\*\*    | No         | No       |         |
-| updateDate(int, Date)                         | No\*\*    | No         | No       |         |
-| updateDouble(String, double)                  | No\*\*    | No         | No       |         |
-| updateDouble(int, double)                     | No\*\*    | No         | No       |         |
-| updateFloat(String, float)                    | No\*\*    | No         | No       |         |
-| updateFloat(int, float)                       | No\*\*    | No         | No       |         |
-| updateInt(String, int)                        | No\*\*    | No         | No       |         |
-| updateInt(int, int)                           | No\*\*    | No         | No       |         |
-| updateLong(String, long)                      | No\*\*    | No         | No       |         |
-| updateLong(int, long)                         | No\*\*    | No         | No       |         |
-| updateNCharacterStream(String, Reader)        | No\*\*    | No         | No       |         |
-| updateNCharacterStream(String, Reader, long)  | No\*\*    | No         | No       |         |
-| updateNCharacterStream(int, Reader)           | No\*\*    | No         | No       |         |
-| updateNCharacterStream(int, Reader, long)     | No\*\*    | No         | No       |         |
-| updateNClob(String, NClob)                    | No\*\*    | No         | No       |         |
-| updateNClob(String, Reader)                   | No\*\*    | No         | No       |         |
-| updateNClob(String, Reader, long)             | No\*\*    | No         | No       |         |
-| updateNClob(int, NClob)                       | No\*\*    | No         | No       |         |
-| updateNClob(int, Reader)                      | No\*\*    | No         | No       |         |
-| updateNClob(int, Reader, long)                | No\*\*    | No         | No       |         |
-| updateNString(String, String)                 | No\*\*    | No         | No       |         |
-| updateNString(int, String)                    | No\*\*    | No         | No       |         |
-| updateNull(String)                            | No\*\*    | No         | No       |         |
-| updateNull(int)                               | No\*\*    | No         | No       |         |
-| updateObject(String, Object)                  | No\*\*    | No         | No       |         |
-| updateObject(String, Object, int)             | No\*\*    | No         | No       |         |
-| updateObject(int, Object)                     | No\*\*    | No         | No       |         |
-| updateObject(int, Object, int)                | No\*\*    | No         | No       |         |
-| updateRef(String, Ref)                        | No\*\*    | No         | No       |         |
-| updateRef(int, Ref)                           | No\*\*    | No         | No       |         |
-| updateRow()                                   | No\*\*    | No         | No       |         |
-| updateRowId(String, RowId)                    | No\*\*    | No         | No       |         |
-| updateRowId(int, RowId)                       | No\*\*    | No         | No       |         |
-| updateSQLXML(String, SQLXMLmlObject)          | No\*\*    | No         | No       |         |
-| updateSQLXML(int, SQLXMLmlObject)             | No\*\*    | No         | No       |         |
-| updateShort(String, short)                    | No\*\*    | No         | No       |         |
-| updateShort(int, short)                       | No\*\*    | No         | No       |         |
-| updateString(String, String)                  | No\*\*    | No         | No       |         |
-| updateString(int, String)                     | No\*\*    | No         | No       |         |
-| updateTime(String, Time)                      | No\*\*    | No         | No       |         |
-| updateTime(int, Time)                         | No\*\*    | No         | No       |         |
-| updateTimestamp(String, Timestamp)            | No\*\*    | No         | No       |         |
-| updateTimestamp(int, Timestamp)               | No\*\*    | No         | No       |         |
-| wasNull()                                     | Yes       | No         | No       |         |
+| Method                                        | Required? | Supported? | Covered? | Details            |
+| --------------------------------------------- | --------- | ---------- | -------- | ------------------ |
+| absolute(int)                                 | No\*\*\*  | Yes        | Yes      |                    |
+| afterLast()                                   | No\*\*\*  | Yes        | Yes      |                    |
+| beforeFirst()                                 | No\*\*\*  | Yes        | Yes      |                    |
+| cancelRowUpdates()                            | No\*\*    | No         | No       |                    |
+| clearWarnings()                               | Yes       | Yes        | No       | dumb               |
+| close()                                       | Yes       | Yes        | Yes      |                    |
+| deleteRow()                                   | No\*\*    | No         | No       |                    |
+| findColumn(String)                            | Yes       | Yes        | Yes      |                    |
+| first()                                       | No\*\*\*  | Yes        | Yes      |                    |
+| getArray(String)                              | No\*      | No         | No       |                    |
+| getArray(int)                                 | No\*      | No         | No       |                    |
+| getAsciiStream(String)                        | Yes       | Yes        | No       |                    |
+| getAsciiStream(int)                           | Yes       | Yes        | No       |                    |
+| getBigDecimal(String)                         | Yes       | Yes        | Yes      |                    |
+| getBigDecimal(String, int)                    | No        | Yes        | Yes      |                    |
+| getBigDecimal(int)                            | Yes       | Yes        | Yes      |                    |
+| getBigDecimal(int, int)                       | No        | Yes        | Yes      |                    |
+| getBinaryStream(String)                       | Yes       | Yes        | No       |                    |
+| getBinaryStream(int)                          | Yes       | Yes        | No       |                    |
+| getBlob(String)                               | No\*      | No         | No       |                    |
+| getBlob(int)                                  | No\*      | No         | No       |                    |
+| getBoolean(String)                            | Yes       | Yes        | No       |                    |
+| getBoolean(int)                               | Yes       | Yes        | No       |                    |
+| getByte(String)                               | Yes       | Yes        | Yes      |                    |
+| getByte(int)                                  | Yes       | Yes        | Yes      |                    |
+| getBytes(String)                              | Yes       | Yes        | Yes      |                    |
+| getBytes(int)                                 | Yes       | Yes        | Yes      |                    |
+| getCharacterStream(String)                    | Yes       | Yes        | No       |                    |
+| getCharacterStream(int)                       | Yes       | Yes        | No       |                    |
+| getClob(String)                               | No\*      | No         | No       |                    |
+| getClob(int)                                  | No\*      | No         | No       |                    |
+| getConcurrency()                              | Yes       | Yes        | Yes      |                    |
+| getCursorName()                               | No        | No         | No       |                    |
+| getDate(String)                               | Yes       | Yes        | Yes      |                    |
+| getDate(String, Calendar)                     | Yes       | No         | No       |                    |
+| getDate(int)                                  | Yes       | Yes        | Yes      |                    |
+| getDate(int, Calendar)                        | Yes       | No         | No       |                    |
+| getDouble(String)                             | Yes       | Yes        | Yes      |                    |
+| getDouble(int)                                | Yes       | Yes        | Yes      |                    |
+| getFetchDirection()                           | Yes       | Yes        | No       | FETCH_FORWARD only |
+| getFetchSize()                                | Yes       | No         | No       |                    |
+| getFloat(String)                              | Yes       | Yes        | Yes      |                    |
+| getFloat(int)                                 | Yes       | Yes        | Yes      |                    |
+| getHoldability()                              | Yes       | Yes        | Yes      |                    |
+| getInt(String)                                | Yes       | Yes        | Yes      |                    |
+| getInt(int)                                   | Yes       | Yes        | Yes      |                    |
+| getLong(String)                               | Yes       | Yes        | Yes      |                    |
+| getLong(int)                                  | Yes       | Yes        | Yes      |                    |
+| getMetaData()                                 | Yes       | Yes        | Yes      |                    |
+| getNCharacterStream(String)                   | No\*      | No         | No       |                    |
+| getNCharacterStream(int)                      | No\*      | No         | No       |                    |
+| getNClob(String)                              | No\*      | No         | No       |                    |
+| getNClob(int)                                 | No\*      | No         | No       |                    |
+| getNString(String)                            | No\*      | No         | No       |                    |
+| getNString(int)                               | No\*      | No         | No       |                    |
+| getObject(String)                             | Yes       | Yes        | No       |                    |
+| getObject(String, Class<T>)                   | No        | No         | No       | wrong cast         |
+| getObject(String, Map<String,Class<?>>)       | No\*      | No         | No       |                    |
+| getObject(int)                                | Yes       | Yes        | No       |                    |
+| getObject(int, Class<T> type)                 | No        | No         | No       | wrong cast         |
+| getObject(int, Map<String,Class<?>>)          | No\*      | No         | No       |                    |
+| getRef(String)                                | No\*      | No         | No       |                    |
+| getRef(int)                                   | No\*      | No         | No       |                    |
+| getRow()                                      | No        | Yes        | Yes      |                    |
+| getRowId(String)                              | No\*      | No         | No       |                    |
+| getRowId(int)                                 | No\*      | No         | No       |                    |
+| getSQLXML(String)                             | No\*      | No         | No       |                    |
+| getSQLXML(int)                                | No\*      | No         | No       |                    |
+| getShort(String)                              | Yes       | Yes        | Yes      |                    |
+| getShort(int)                                 | Yes       | Yes        | Yes      |                    |
+| getStatement()                                | Yes       | Yes        | Yes      |                    |
+| getString(String)                             | Yes       | Yes        | Yes      |                    |
+| getString(int)                                | Yes       | Yes        | Yes      |                    |
+| getTime(String)                               | Yes       | Yes        | No       |                    |
+| getTime(String, Calendar)                     | Yes       | No         | No       |                    |
+| getTime(int)                                  | Yes       | Yes        | No       |                    |
+| getTime(int, Calendar)                        | Yes       | No         | No       |                    |
+| getTimestamp(String)                          | Yes       | Yes        | No       |                    |
+| getTimestamp(String, Calendar)                | Yes       | No         | No       |                    |
+| getTimestamp(int)                             | Yes       | Yes        | No       |                    |
+| getTimestamp(int, Calendar)                   | Yes       | No         | No       |                    |
+| getType()                                     | Yes       | Yes        | Yes      |                    |
+| getURL(String)                                | No\*      | Yes        | No       |                    |
+| getURL(int)                                   | No\*      | Yes        | No       |                    |
+| getUnicodeStream(String)                      | No        | Yes        | No       |                    |
+| getUnicodeStream(int)                         | No        | Yes        | No       |                    |
+| getWarnings()                                 | Yes       | Yes        | No       | dumb               |
+| insertRow()                                   | No        | No         | No       |                    |
+| isAfterLast()                                 | No\*\*\*  | Yes        | Yes      |                    |
+| isBeforeFirst()                               | No\*\*\*  | Yes        | Yes      |                    |
+| isClosed()                                    | Yes       | Yes        | Yes      |                    |
+| isFirst()                                     | No\*\*\*  | Yes        | Yes      |                    |
+| isLast()                                      | No\*\*\*  | Yes        | Yes      |                    |
+| last()                                        | No\*\*\*  | Yes        | Yes      |                    |
+| moveToCurrentRow()                            | No        | No         | No       |                    |
+| moveToInsertRow()                             | No        | No         | No       |                    |
+| next()                                        | Yes       | Yes        | Yes      |                    |
+| previous()                                    | No\*\*\*  | Yes        | Yes      |                    |
+| refreshRow()                                  | No        | No         | No       |                    |
+| relative(int)                                 | No\*\*\*  | No         | No       |                    |
+| rowDeleted()                                  | No\*\*    | No         | No       |                    |
+| rowInserted()                                 | No        | No         | No       |                    |
+| rowUpdated()                                  | No\*\*    | No         | No       |                    |
+| setFetchDirection(int)                        | Yes       | Yes        | No       | FETCH_FORWARD only |
+| setFetchSize(int)                             | Yes       | No         | No       |                    |
+| updateArray(String, Array)                    | No\*\*    | No         | No       |                    |
+| updateArray(int, Array)                       | No\*\*    | No         | No       |                    |
+| updateAsciiStream(String, InputStream)        | No\*\*    | No         | No       |                    |
+| updateAsciiStream(String, InputStream, int)   | No\*\*    | No         | No       |                    |
+| updateAsciiStream(String, InputStream, long)  | No\*\*    | No         | No       |                    |
+| updateAsciiStream(int, InputStream)           | No\*\*    | No         | No       |                    |
+| updateAsciiStream(int, InputStream, int)      | No\*\*    | No         | No       |                    |
+| updateAsciiStream(int, InputStream, long)     | No\*\*    | No         | No       |                    |
+| updateBigDecimal(String, BigDecimal)          | No\*\*    | No         | No       |                    |
+| updateBigDecimal(int, BigDecimal)             | No\*\*    | No         | No       |                    |
+| updateBinaryStream(String, InputStream)       | No\*\*    | No         | No       |                    |
+| updateBinaryStream(String, InputStream, int)  | No\*\*    | No         | No       |                    |
+| updateBinaryStream(String, InputStream, long) | No\*\*    | No         | No       |                    |
+| updateBinaryStream(int, InputStream)          | No\*\*    | No         | No       |                    |
+| updateBinaryStream(int, InputStream, int)     | No\*\*    | No         | No       |                    |
+| updateBinaryStream(int, InputStream, long)    | No\*\*    | No         | No       |                    |
+| updateBlob(String, Blob)                      | No\*\*    | No         | No       |                    |
+| updateBlob(String, InputStream)               | No\*\*    | No         | No       |                    |
+| updateBlob(String, InputStream, long)         | No\*\*    | No         | No       |                    |
+| updateBlob(int, Blob)                         | No\*\*    | No         | No       |                    |
+| updateBlob(int, InputStream)                  | No\*\*    | No         | No       |                    |
+| updateBlob(int, InputStream, long)            | No\*\*    | No         | No       |                    |
+| updateBoolean(String, boolean)                | No\*\*    | No         | No       |                    |
+| updateBoolean(int, boolean)                   | No\*\*    | No         | No       |                    |
+| updateByte(String, byte)                      | No\*\*    | No         | No       |                    |
+| updateByte(int, byte)                         | No\*\*    | No         | No       |                    |
+| updateBytes(String, byte[])                   | No\*\*    | No         | No       |                    |
+| updateBytes(int, byte[])                      | No\*\*    | No         | No       |                    |
+| updateCharacterStream(String, Reader)         | No\*\*    | No         | No       |                    |
+| updateCharacterStream(String, Reader, int)    | No\*\*    | No         | No       |                    |
+| updateCharacterStream(String, Reader, long)   | No\*\*    | No         | No       |                    |
+| updateCharacterStream(int, Reader)            | No\*\*    | No         | No       |                    |
+| updateCharacterStream(int, Reader, int)       | No\*\*    | No         | No       |                    |
+| updateCharacterStream(int, Reader, long)      | No\*\*    | No         | No       |                    |
+| updateClob(String, Clob)                      | No\*\*    | No         | No       |                    |
+| updateClob(String, Reader)                    | No\*\*    | No         | No       |                    |
+| updateClob(String, Reader, long)              | No\*\*    | No         | No       |                    |
+| updateClob(int, Clob)                         | No\*\*    | No         | No       |                    |
+| updateClob(int, Reader)                       | No\*\*    | No         | No       |                    |
+| updateClob(int, Reader, long)                 | No\*\*    | No         | No       |                    |
+| updateDate(String, Date)                      | No\*\*    | No         | No       |                    |
+| updateDate(int, Date)                         | No\*\*    | No         | No       |                    |
+| updateDouble(String, double)                  | No\*\*    | No         | No       |                    |
+| updateDouble(int, double)                     | No\*\*    | No         | No       |                    |
+| updateFloat(String, float)                    | No\*\*    | No         | No       |                    |
+| updateFloat(int, float)                       | No\*\*    | No         | No       |                    |
+| updateInt(String, int)                        | No\*\*    | No         | No       |                    |
+| updateInt(int, int)                           | No\*\*    | No         | No       |                    |
+| updateLong(String, long)                      | No\*\*    | No         | No       |                    |
+| updateLong(int, long)                         | No\*\*    | No         | No       |                    |
+| updateNCharacterStream(String, Reader)        | No\*\*    | No         | No       |                    |
+| updateNCharacterStream(String, Reader, long)  | No\*\*    | No         | No       |                    |
+| updateNCharacterStream(int, Reader)           | No\*\*    | No         | No       |                    |
+| updateNCharacterStream(int, Reader, long)     | No\*\*    | No         | No       |                    |
+| updateNClob(String, NClob)                    | No\*\*    | No         | No       |                    |
+| updateNClob(String, Reader)                   | No\*\*    | No         | No       |                    |
+| updateNClob(String, Reader, long)             | No\*\*    | No         | No       |                    |
+| updateNClob(int, NClob)                       | No\*\*    | No         | No       |                    |
+| updateNClob(int, Reader)                      | No\*\*    | No         | No       |                    |
+| updateNClob(int, Reader, long)                | No\*\*    | No         | No       |                    |
+| updateNString(String, String)                 | No\*\*    | No         | No       |                    |
+| updateNString(int, String)                    | No\*\*    | No         | No       |                    |
+| updateNull(String)                            | No\*\*    | No         | No       |                    |
+| updateNull(int)                               | No\*\*    | No         | No       |                    |
+| updateObject(String, Object)                  | No\*\*    | No         | No       |                    |
+| updateObject(String, Object, SQLType)         | No\*\*    | No         | No       |                    |
+| updateObject(String, Object, SQLType, int)    | No\*\*    | No         | No       |                    |
+| updateObject(String, Object, int)             | No\*\*    | No         | No       |                    |
+| updateObject(int, Object)                     | No\*\*    | No         | No       |                    |
+| updateObject(int, Object, SQLType)            | No\*\*    | No         | No       |                    |
+| updateObject(int, Object, SQLType, int)       | No\*\*    | No         | No       |                    |
+| updateObject(int, Object, int)                | No\*\*    | No         | No       |                    |
+| updateRef(String, Ref)                        | No\*\*    | No         | No       |                    |
+| updateRef(int, Ref)                           | No\*\*    | No         | No       |                    |
+| updateRow()                                   | No\*\*    | No         | No       |                    |
+| updateRowId(String, RowId)                    | No\*\*    | No         | No       |                    |
+| updateRowId(int, RowId)                       | No\*\*    | No         | No       |                    |
+| updateSQLXML(String, SQLXMLmlObject)          | No\*\*    | No         | No       |                    |
+| updateSQLXML(int, SQLXMLmlObject)             | No\*\*    | No         | No       |                    |
+| updateShort(String, short)                    | No\*\*    | No         | No       |                    |
+| updateShort(int, short)                       | No\*\*    | No         | No       |                    |
+| updateString(String, String)                  | No\*\*    | No         | No       |                    |
+| updateString(int, String)                     | No\*\*    | No         | No       |                    |
+| updateTime(String, Time)                      | No\*\*    | No         | No       |                    |
+| updateTime(int, Time)                         | No\*\*    | No         | No       |                    |
+| updateTimestamp(String, Timestamp)            | No\*\*    | No         | No       |                    |
+| updateTimestamp(int, Timestamp)               | No\*\*    | No         | No       |                    |
+| wasNull()                                     | Yes       | No         | No       |                    |
 
 #### `java.sql.ResultSetMetaData` interface
 
@@ -948,6 +967,7 @@ Dev apps / Clients:
 | readNClob()           | No\*      | No         | No       |         |
 | readNString()         | No\*      | No         | No       |         |
 | readObject()          | Yes       | No         | No       |         |
+| readObject(Class<T>)  | Yes       | No         | No       |         |
 | readRef()             | No\*      | No         | No       |         |
 | readRowId()           | No\*      | No         | No       |         |
 | readSQLXML()          | No\*      | No         | No       |         |
@@ -985,6 +1005,7 @@ Dev apps / Clients:
 | writeLong(long)                | Yes       | No         | No       |         |
 | writeNClob(NClob)              | No\*      | No         | No       |         |
 | writeNString(String)           | No\*      | No         | No       |         |
+| writeObject(Object, SQLType)   | Yes       | No         | No       |         |
 | writeObject(SQLData)           | Yes       | No         | No       |         |
 | writeRef(Ref)                  | No\*      | No         | No       |         |
 | writeRowId(RowId)              | No\*      | No         | No       |         |
@@ -1013,7 +1034,7 @@ Dev apps / Clients:
 | setResult(Class<T>)  | Yes       | No         | No       |         |
 | setString(String)    | Yes       | No         | No       |         |
 
-#### `java.sql.Statement` interface [outdated]
+#### `java.sql.Statement` interface
 
 > NOTE: \* is not required to implement `execute(String sql, Statement.RETURN_GENERATED_KEYS)` 
 > and `executeUpdate(String sql, Statement.RETURN_GENERATED_KEYS)` unless the driver supports
@@ -1023,50 +1044,58 @@ Dev apps / Clients:
 > `getMoreResults(String sql, Statement.KEEP_CURRENT_RESULT | Statement.CLOSE_ALL_RESULTS)` 
 > unless `DatabasemetaData.supportsMultipleOpenResults()` returns `true`.
 
-| Method                          | Required? | Supported? | Covered? | Details |
-| ------------------------------- | --------- | ---------- | -------- | ------- |
-| addBatch(String)                | Yes       | No         | No       |         |
-| cancel()                        | No        | No         | No       |         |
-| clearBatch()                    | Yes       | No         | No       |         |
-| clearWarnings()                 | Yes       | No         | No       |         |
-| close()                         | Yes       | No         | No       |         |
-| closeOnCompletion()             | Yes       | No         | No       |         |
-| execute(String)                 | Yes       | No         | No       |         |
-| execute(String, String[])       | No        | No         | No       |         |
-| execute(String, int[])          | No        | No         | No       |         |
-| execute(String, int)            | No\*      | No         | No       |         |
-| executeBatch()                  | Yes       | No         | No       |         |
-| executeQuery(String)            | Yes       | No         | No       |         |
-| executeUpdate(String)           | Yes       | No         | No       |         |
-| executeUpdate(String, String[]) | No        | No         | No       |         |
-| executeUpdate(String, int[])    | No        | No         | No       |         |
-| executeUpdate(String, int)      | No\*      | No         | No       |         |
-| getConnection()                 | Yes       | No         | No       |         |
-| getFetchDirection()             | Yes       | No         | No       |         |
-| getFetchSize()                  | Yes       | No         | No       |         |
-| getGeneratedKeys()              | No        | No         | No       |         |
-| getMaxFieldSize()               | Yes       | No         | No       |         |
-| getMaxRows()                    | Yes       | No         | No       |         |
-| getMoreResults()                | Yes       | No         | No       |         |
-| getMoreResults(int)             | No\*\*    | No         | No       |         |
-| getQueryTimeout()               | Yes       | No         | No       |         |
-| getResultSet()                  | Yes       | No         | No       |         |
-| getResultSetConcurrency()       | Yes       | No         | No       |         |
-| getResultSetHoldability()       | Yes       | No         | No       |         |
-| getResultSetType()              | Yes       | No         | No       |         |
-| getUpdateCount()                | Yes       | No         | No       |         |
-| getWarnings()                   | Yes       | No         | No       |         |
-| isCloseOnCompletion()           | Yes       | No         | No       |         |
-| isClosed()                      | Yes       | No         | No       |         |
-| isPoolable()                    | Yes       | No         | No       |         |
-| setCursorName(String)           | No        | No         | No       |         |
-| setEscapeProcessing(boolean)    | Yes       | No         | No       |         |
-| setFetchDirection(int)          | Yes       | No         | No       |         |
-| setFetchSize(int)               | Yes       | No         | No       |         |
-| setMaxFieldSize(int)            | Yes       | No         | No       |         |
-| setMaxRows(int)                 | Yes       | No         | No       |         |
-| setPoolable(boolean)            | Yes       | No         | No       |         |
-| setQueryTimeout(int)            | Yes       | No         | No       |         |
+| Method                               | Required? | Supported? | Covered? | Details            |
+| ------------------------------------ | --------- | ---------- | -------- | ------------------ |
+| addBatch(String)                     | Yes       | No         | No       |                    |
+| cancel()                             | No        | No         | No       |                    |
+| clearBatch()                         | Yes       | No         | No       |                    |
+| clearWarnings()                      | Yes       | Yes        | No       | dumb               |
+| close()                              | Yes       | Yes        | Yes      |                    |
+| closeOnCompletion()                  | Yes       | No         | No       |                    |
+| execute(String)                      | Yes       | Yes        | Yes      |                    |
+| execute(String, String[])            | No        | No         | No       |                    |
+| execute(String, int[])               | No        | No         | No       |                    |
+| execute(String, int)                 | No\*      | No         | No       |                    |
+| executeBatch()                       | Yes       | No         | No       |                    |
+| executeLargeBatch()                  | Yes       | No         | No       |                    |
+| executeLargeUpdate(String)           | Yes       | No         | No       |                    |
+| executeLargeUpdate(String, String[]) | No        | No         | No       |                    |
+| executeLargeUpdate(String, int[])    | No        | No         | No       |                    |
+| executeLargeUpdate(String, int)      | No\*      | No         | No       |                    |
+| executeQuery(String)                 | Yes       | Yes        | Yes      |                    |
+| executeUpdate(String)                | Yes       | Yes        | Yes      |                    |
+| executeUpdate(String, String[])      | No        | No         | No       |                    |
+| executeUpdate(String, int[])         | No        | No         | No       |                    |
+| executeUpdate(String, int)           | No\*      | No         | No       |                    |
+| getConnection()                      | Yes       | Yes        | Yes      |                    |
+| getFetchDirection()                  | Yes       | Yes        | No       | FETCH_FORWARD only |
+| getFetchSize()                       | Yes       | No         | No       |                    |
+| getGeneratedKeys()                   | No        | No         | No       |                    |
+| getLargeMaxRows()                    | Yes       | No         | No       |                    |
+| getLargeUpdateCount()                | Yes       | No         | No       |                    |
+| getMaxFieldSize()                    | Yes       | No         | No       |                    |
+| getMaxRows()                         | Yes       | Yes        | Yes      |                    |
+| getMoreResults()                     | Yes       | No         | No       |                    |
+| getMoreResults(int)                  | No\*\*    | No         | No       |                    |
+| getQueryTimeout()                    | Yes       | No         | No       |                    |
+| getResultSet()                       | Yes       | Yes        | Yes      |                    |
+| getResultSetConcurrency()            | Yes       | Yes        | Yes      |                    |
+| getResultSetHoldability()            | Yes       | Yes        | Yes      |                    |
+| getResultSetType()                   | Yes       | Yes        | Yes      |                    |
+| getUpdateCount()                     | Yes       | Yes        | Yes      |                    |
+| getWarnings()                        | Yes       | Yes        | No       | dumb               |
+| isCloseOnCompletion()                | Yes       | No         | No       |                    |
+| isClosed()                           | Yes       | Yes        | Yes      |                    |
+| isPoolable()                         | Yes       | No         | No       |                    |
+| setCursorName(String)                | No        | No         | No       |                    |
+| setEscapeProcessing(boolean)         | Yes       | No         | No       |                    |
+| setFetchDirection(int)               | Yes       | Yes        | No       | FETCH_FORWARD only |
+| setFetchSize(int)                    | Yes       | No         | No       |                    |
+| setLargeMaxRows(long)                | Yes       | No         | No       |                    |
+| setMaxFieldSize(int)                 | Yes       | No         | No       |                    |
+| setMaxRows(int)                      | Yes       | Yes        | No       |                    |
+| setPoolable(boolean)                 | Yes       | No         | No       |                    |
+| setQueryTimeout(int)                 | Yes       | No         | No       |                    |
 
 #### `java.sql.Struct` interface (optional)
 
