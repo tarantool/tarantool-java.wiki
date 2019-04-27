@@ -94,7 +94,7 @@ Dev apps / Clients:
 | Clob\*              | 13/13    | 0/13           | 0/13           | [#66][#66]; blocked |
 | Connection          | 32/52    | 19/32 + 2/20   | 12/32 + 2/20   |                     |
 | DatabaseMetaData    | 176/176  | 52/176         | 20/176         |                     |
-| Driver              | 7/8      | 7/8            | 4/8            |                     |
+| Driver              | 7/8      | 7/7 + 0/1      | 4/7 + 0/1      |                     |
 | DriverAction\*      | 1/1      | 0/1            | 0/1            |                     |
 | NClob\*             | 13/13    | 0/13           | 0/13           | [#68][#68]; blocked |
 | ParameterMetaData   | 9/9      | 0/9            | 0/9            |                     |
