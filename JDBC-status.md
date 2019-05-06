@@ -44,16 +44,23 @@ The following things are known to have issues or are not supported yet:
 - Date/time values are broken in tarantool.
 - BLOBs are broken in tarantool.
 - Large INTEGER values cannot be inserted (broken in tarantool too).
-- No callable / prepared callable statements.
+- No callable / prepared callable statements (optional).
 - No escape syntax support.
 - No batch execution.
-- 75% of provided metainfo is incorrect or not verified.
+- 75% of provided database metainfo is incorrect or not verified.
+- Read-only connections (transactions?).
+- No transaction and savepoint support.
+- No In/Out parameters metadata provided for prepared and callable statements.
+- No cursors (incremental fetch) support.
+- ResultSet met info is not fully implemented.
+- No UDT support.
+- No multi results set is supported for statements.
 
 This is not an exhaustive list.
 
 ### Driver type
 
-The connector is `Type-4`-driver written in pure Java,
+The connector is `Type-4` driver written in pure Java,
 and uses a native network protocol to communicate with
 Tarantool server.
 
@@ -88,30 +95,30 @@ Dev apps / Clients:
 > NOTE: \* optional interface, but if it's implemented then the implementation must
 > support all methods required.
 
-| Interface           | Required | Supported      | Covered        | Details             |
-| ------------------- | -------- | -------------- | -------------- | ------------------- |
-| Array\*             | 11/11    | 0/11           | 0/11           | [#65][#65]; blocked |
-| Blob\*              | 11/11    | 0/11           | 0/11           | [#67][#67]          |
-| CallableStatement\* | 25/121   | 0/25 + 0/96    | 0/25 + 0/96    | [#64][#64]          |
-| Clob\*              | 13/13    | 0/13           | 0/13           | [#66][#66]; blocked |
-| Connection          | 32/52    | 19/32 + 2/20   | 12/32 + 2/20   |                     |
-| DatabaseMetaData    | 176/176  | 52/176         | 20/176         |                     |
-| Driver              | 7/8      | 7/7 + 0/1      | 4/7 + 0/1      |                     |
-| DriverAction\*      | 1/1      | 0/1            | 0/1            | [#174][#174]        |
-| NClob\*             | 13/13    | 0/13           | 0/13           | [#68][#68]; blocked |
-| ParameterMetaData   | 9/9      | 0/9            | 0/9            | [#173][#173]        |
-| PreparedStatement   | 34/58    | 27/34 + 4/24   | 12/34 + 0/24   |                     |
-| Ref\*               | 4/4      | 0/4            | 0/4            |                     |
-| ResultSet           | 56/193   | 47/56 + 17/137 | 16/56 + 13/137 |                     |
-| ResultSetMetaData   | 21/21    | 3/21           | 3/21           |                     |
-| RowId\*             | 4/4      | 0/4            | 0/4            |                     |
-| Savepoint\*         | 2/2      | 0/2            | 0/2            | ; blocked           |
-| SQLInput\*          | 19/28    | 0/19 + 0/9     | 0/19 + 0/9     |                     |
-| SQLOutput\*         | 18/28    | 0/18 + 0/10    | 0/18 + 0/10    |                     |
-| SQLXML\*            | 9/9      | 0/9            | 0/9            | [#69][#69]; blocked |
-| Statement           | 37/50    | 17/37 + 0/13   | 12/38 + 0/13   |                     |
-| Struct\*            | 3/3      | 0/3            | 0/3            | [#70][#70]; blocked |
-| Wrapper             | 14/18    | 12/16 + 0/2    | 12/16 + 0/2    | [#175][#70]         |
+| Interface           | Required | Supported      | Covered        | Details               |
+| ------------------- | -------- | -------------- | -------------- | --------------------- |
+| Array\*             | 11/11    | 0/11           | 0/11           | [#65][#65]; blocked   |
+| Blob\*              | 11/11    | 0/11           | 0/11           | [#67][#67]            |
+| CallableStatement\* | 25/121   | 0/25 + 0/96    | 0/25 + 0/96    | [#64][#64]            |
+| Clob\*              | 13/13    | 0/13           | 0/13           | [#66][#66]; blocked   |
+| Connection          | 32/52    | 19/32 + 2/20   | 12/32 + 2/20   |                       |
+| DatabaseMetaData    | 176/176  | 52/176         | 20/176         |                       |
+| Driver              | 7/8      | 7/7 + 0/1      | 4/7 + 0/1      |                       |
+| DriverAction\*      | 1/1      | 0/1            | 0/1            | [#174][#174]          |
+| NClob\*             | 13/13    | 0/13           | 0/13           | [#68][#68]; blocked   |
+| ParameterMetaData   | 9/9      | 0/9            | 0/9            | [#173][#173]          |
+| PreparedStatement   | 34/58    | 27/34 + 4/24   | 12/34 + 0/24   |                       |
+| Ref\*               | 4/4      | 0/4            | 0/4            |                       |
+| ResultSet           | 56/193   | 47/56 + 17/137 | 16/56 + 13/137 |                       |
+| ResultSetMetaData   | 21/21    | 3/21           | 3/21           |                       |
+| RowId\*             | 4/4      | 0/4            | 0/4            |                       |
+| Savepoint\*         | 2/2      | 0/2            | 0/2            | [#177][#177]; blocked |
+| SQLInput\*          | 19/28    | 0/19 + 0/9     | 0/19 + 0/9     |                       |
+| SQLOutput\*         | 18/28    | 0/18 + 0/10    | 0/18 + 0/10    |                       |
+| SQLXML\*            | 9/9      | 0/9            | 0/9            | [#69][#69]; blocked   |
+| Statement           | 37/50    | 17/37 + 0/13   | 12/38 + 0/13   |                       |
+| Struct\*            | 3/3      | 0/3            | 0/3            | [#70][#70]; blocked   |
+| Wrapper             | 14/18    | 12/16 + 0/2    | 12/16 + 0/2    | [#175][#175]          |
 
 ##### `java.sql.Array` interface (optional)
 
@@ -339,7 +346,7 @@ Dev apps / Clients:
 | getTypeMap()                            | No\*      | No         | No       |                               |
 | getWarnings()                           | Yes       | Yes        | No       | dumb, but enough              |
 | isClosed()                              | Yes       | Yes        | Yes      |                               |
-| isReadOnly()                            | Yes       | Yes        | No       | dumb, but enough              |
+| isReadOnly()                            | Yes       | Yes        | No       | dumb, [#176][#176]            |
 | isValid(int)                            | Yes       | Yes        | Yes      | w/o timeout                   |
 | nativeSQL(String)                       | Yes       | No         | No       | [#76][#76]                    |
 | prepareCall(String)                     | No        | No         | No       |                               |
@@ -351,18 +358,18 @@ Dev apps / Clients:
 | prepareStatement(String, int)           | No\*\*    | No         | No       | [#77][#77]; blocked           |
 | prepareStatement(String, int, int)      | Yes       | Yes        | Yes      |                               |
 | prepareStatement(String, int, int, int) | Yes       | Yes        | Yes      |                               |
-| releaseSavepoint(Savepoint)             | No        | No         | No       |                               |
+| releaseSavepoint(Savepoint)             | No        | No         | No       | [#177][#177]                  |
 | rollback()                              | Yes       | No         | No       | [#63][#63]; blocked           |
-| rollback(Savepoint)                     | No        | No         | No       |                               |
+| rollback(Savepoint)                     | No        | No         | No       | [#177][#177]                  |
 | setAutoCommit(boolean)                  | Yes       | No         | No       | [#63][#63]; blocked           |
 | setCatalog(String)                      | Yes       | Yes        | No       | dumb, but enough              |
 | setClientInfo(Properties)               | Yes       | No         | No       | [#74][#74]                    |
 | setClientInfo(String, String)           | Yes       | No         | No       | [#74][#74]                    |
 | setHoldability(int)                     | Yes       | Yes        | Yes      | HOLD_CURSORS_OVER_COMMIT only |
 | setNetworkTimeout(Executor, int)        | No        | Yes        | Yes      |                               |
-| setReadOnly(boolean)                    | Yes       | No         | No       |                               |
-| setSavepoint()                          | No        | No         | No       |                               |
-| setSavepoint(String)                    | No        | No         | No       |                               |
+| setReadOnly(boolean)                    | Yes       | No         | No       | [#176][#176]                  |
+| setSavepoint()                          | No        | No         | No       | [#177][#177]                  |
+| setSavepoint(String)                    | No        | No         | No       | [#177][#177]                  |
 | setSchema(String)                       | Yes       | Yes        | No       | dumb, but enough              |
 | setTransactionIsolation(int)            | Yes       | No         | No       | [#103][#103]; blocked         |
 | setTypeMap(Map<String,Class<?>>)        | No        | No         | No       |                               |
@@ -522,7 +529,7 @@ Dev apps / Clients:
 | supportsPositionedDelete()                                 | Yes       | No         | No       | [#108][#108]                                        |
 | supportsPositionedUpdate()                                 | Yes       | No         | No       | [#108][#108]                                        |
 | supportsRefCursors()                                       | Yes       | No         | No       | [#108][#108]                                        |
-| supportsResultSetConcurrency(int, int)                     | Yes       | Yes        | Yes      | [#108][#108]                                        |
+| supportsResultSetConcurrency(int, int)                     | Yes       | Yes        | Yes      |                                                     |
 | supportsResultSetHoldability(int)                          | Yes       | Yes        | Yes      |                                                     |
 | supportsResultSetType(int)                                 | Yes       | Yes        | Yes      |                                                     |
 | supportsSavepoints()                                       | Yes       | No         | No       | [#108][#108]                                        |
@@ -615,14 +622,14 @@ Dev apps / Clients:
 
 | Method                                  | Required? | Supported? | Covered? | Details             |
 | --------------------------------------- | --------- | ---------- | -------- | ------------------- |
-| addBatch()                              | Yes       | No         | No       |                     |
+| addBatch()                              | Yes       | No         | No       | [#62][#62]          |
 | clearParameters()                       | Yes       | Yes        | No       |                     |
 | execute()                               | Yes       | Yes        | Yes      |                     |
 | executeQuery()                          | Yes       | Yes        | Yes      |                     |
 | executeLargeUpdate()                    | No        | No         | No       |                     |
 | executeUpdate()                         | Yes       | Yes        | Yes      |                     |
 | getMetaData()                           | No        | Yes        | No       |                     |
-| getParameterMetaData()                  | Yes       | No         | No       |                     |
+| getParameterMetaData()                  | Yes       | No         | No       | [#173][#173]        |
 | setArray(int, Array)                    | No\*      | No         | No       |                     |
 | setAsciiStream(int, InputStream)        | No        | No         | No       |                     |
 | setAsciiStream(int, InputStream, int)   | Yes       | Yes        | No       | length is ignored   |
@@ -739,7 +746,7 @@ Dev apps / Clients:
 | getDouble(String)                             | Yes       | Yes        | Yes      |                    |
 | getDouble(int)                                | Yes       | Yes        | Yes      |                    |
 | getFetchDirection()                           | Yes       | Yes        | No       | FETCH_FORWARD only |
-| getFetchSize()                                | Yes       | No         | No       |                    |
+| getFetchSize()                                | Yes       | No         | No       | [#178][#178]       |
 | getFloat(String)                              | Yes       | Yes        | Yes      |                    |
 | getFloat(int)                                 | Yes       | Yes        | Yes      |                    |
 | getHoldability()                              | Yes       | Yes        | Yes      |                    |
@@ -803,7 +810,7 @@ Dev apps / Clients:
 | rowInserted()                                 | No        | No         | No       |                    |
 | rowUpdated()                                  | No\*\*    | No         | No       |                    |
 | setFetchDirection(int)                        | Yes       | Yes        | No       | FETCH_FORWARD only |
-| setFetchSize(int)                             | Yes       | No         | No       |                    |
+| setFetchSize(int)                             | Yes       | No         | No       | [#178][#178]       |
 | updateArray(String, Array)                    | No\*\*    | No         | No       |                    |
 | updateArray(int, Array)                       | No\*\*    | No         | No       |                    |
 | updateAsciiStream(String, InputStream)        | No\*\*    | No         | No       |                    |
@@ -891,7 +898,7 @@ Dev apps / Clients:
 | updateTime(int, Time)                         | No\*\*    | No         | No       |                    |
 | updateTimestamp(String, Timestamp)            | No\*\*    | No         | No       |                    |
 | updateTimestamp(int, Timestamp)               | No\*\*    | No         | No       |                    |
-| wasNull()                                     | Yes       | No         | No       |                    |
+| wasNull()                                     | Yes       | No         | No       | [#179][#179]       |
 
 ##### `java.sql.ResultSetMetaData` interface
 
@@ -1048,17 +1055,17 @@ Dev apps / Clients:
 
 | Method                               | Required? | Supported? | Covered? | Details            |
 | ------------------------------------ | --------- | ---------- | -------- | ------------------ |
-| addBatch(String)                     | Yes       | No         | No       |                    |
-| cancel()                             | No        | No         | No       |                    |
-| clearBatch()                         | Yes       | No         | No       |                    |
+| addBatch(String)                     | Yes       | No         | No       | [#62][#62]         |
+| cancel()                             | No        | No         | No       | [#155][#155]       |
+| clearBatch()                         | Yes       | No         | No       | [#62][#62]         |
 | clearWarnings()                      | Yes       | Yes        | No       | dumb               |
 | close()                              | Yes       | Yes        | Yes      |                    |
-| closeOnCompletion()                  | Yes       | No         | No       |                    |
+| closeOnCompletion()                  | Yes       | No         | No       | [#180][#180]       |
 | execute(String)                      | Yes       | Yes        | Yes      |                    |
 | execute(String, String[])            | No        | No         | No       |                    |
 | execute(String, int[])               | No        | No         | No       |                    |
 | execute(String, int)                 | No\*      | No         | No       |                    |
-| executeBatch()                       | Yes       | No         | No       |                    |
+| executeBatch()                       | Yes       | No         | No       | [#62][#62]         |
 | executeLargeBatch()                  | Yes       | No         | No       |                    |
 | executeLargeUpdate(String)           | Yes       | No         | No       |                    |
 | executeLargeUpdate(String, String[]) | No        | No         | No       |                    |
@@ -1071,14 +1078,14 @@ Dev apps / Clients:
 | executeUpdate(String, int)           | No\*      | No         | No       |                    |
 | getConnection()                      | Yes       | Yes        | Yes      |                    |
 | getFetchDirection()                  | Yes       | Yes        | No       | FETCH_FORWARD only |
-| getFetchSize()                       | Yes       | No         | No       |                    |
+| getFetchSize()                       | Yes       | No         | No       | [#178][#178]       |
 | getGeneratedKeys()                   | No        | No         | No       |                    |
 | getLargeMaxRows()                    | Yes       | No         | No       |                    |
 | getLargeUpdateCount()                | Yes       | No         | No       |                    |
 | getMaxFieldSize()                    | Yes       | No         | No       |                    |
 | getMaxRows()                         | Yes       | Yes        | Yes      |                    |
-| getMoreResults()                     | Yes       | No         | No       |                    |
-| getMoreResults(int)                  | No\*\*    | No         | No       |                    |
+| getMoreResults()                     | Yes       | No         | No       | [#182][#182]       |
+| getMoreResults(int)                  | No\*\*    | No         | No       | [#182][#182]       |
 | getQueryTimeout()                    | Yes       | No         | No       |                    |
 | getResultSet()                       | Yes       | Yes        | Yes      |                    |
 | getResultSetConcurrency()            | Yes       | Yes        | Yes      |                    |
@@ -1086,17 +1093,17 @@ Dev apps / Clients:
 | getResultSetType()                   | Yes       | Yes        | Yes      |                    |
 | getUpdateCount()                     | Yes       | Yes        | Yes      |                    |
 | getWarnings()                        | Yes       | Yes        | No       | dumb               |
-| isCloseOnCompletion()                | Yes       | No         | No       |                    |
+| isCloseOnCompletion()                | Yes       | No         | No       | [#180][#180]       |
 | isClosed()                           | Yes       | Yes        | Yes      |                    |
-| isPoolable()                         | Yes       | No         | No       |                    |
+| isPoolable()                         | Yes       | No         | No       | [#181][#181]       |
 | setCursorName(String)                | No        | No         | No       |                    |
 | setEscapeProcessing(boolean)         | Yes       | No         | No       |                    |
 | setFetchDirection(int)               | Yes       | Yes        | No       | FETCH_FORWARD only |
-| setFetchSize(int)                    | Yes       | No         | No       |                    |
+| setFetchSize(int)                    | Yes       | No         | No       | [#178][#178]       |
 | setLargeMaxRows(long)                | Yes       | No         | No       |                    |
 | setMaxFieldSize(int)                 | Yes       | No         | No       |                    |
 | setMaxRows(int)                      | Yes       | Yes        | No       |                    |
-| setPoolable(boolean)                 | Yes       | No         | No       |                    |
+| setPoolable(boolean)                 | Yes       | No         | No       | [#181][#181]       |
 | setQueryTimeout(int)                 | Yes       | No         | No       |                    |
 
 ##### `java.sql.Struct` interface (optional)
@@ -1160,6 +1167,7 @@ Dev apps / Clients:
 | setLogWriter(PrintWriter out) | Yes       | No         | No       |         |
 | setLoginTimeout(int seconds)  | Yes       | No         | No       |         |
 
+[#62]: https://github.com/tarantool/tarantool-java/issues/62
 [#63]: https://github.com/tarantool/tarantool-java/issues/63
 [#64]: https://github.com/tarantool/tarantool-java/issues/64
 [#65]: https://github.com/tarantool/tarantool-java/issues/65
@@ -1198,6 +1206,13 @@ Dev apps / Clients:
 [#173]: https://github.com/tarantool/tarantool-java/issues/173
 [#174]: https://github.com/tarantool/tarantool-java/issues/174
 [#175]: https://github.com/tarantool/tarantool-java/issues/175
+[#176]: https://github.com/tarantool/tarantool-java/issues/176
+[#177]: https://github.com/tarantool/tarantool-java/issues/177
+[#178]: https://github.com/tarantool/tarantool-java/issues/178
+[#179]: https://github.com/tarantool/tarantool-java/issues/179
+[#180]: https://github.com/tarantool/tarantool-java/issues/180
+[#181]: https://github.com/tarantool/tarantool-java/issues/181
+[#181]: https://github.com/tarantool/tarantool-java/issues/182
 
 ## Data model
 
@@ -1229,7 +1244,7 @@ Mapping from Tarantool/SQL types into JDBC and Java types:
 | CHAR(N)       | Types.CHAR      | String             | No         |
 | VARCHAR(N)    | Types.VARCHAR   | String             | No         |
 | TEXT          | Types.VARCHAR   | String             | No         |
-| BLOB          | Types.VARBINARY | byte[]             | No         | blocked by [#3650][#3650], tracked by [#45][j#45] |
+| BLOB          | Types.VARBINARY | byte[]             | No         | blocked by [#3650][#3650], tracked by [#45][#45] |
 
 Mapping from Tarantool/SQL types into [Tarantool native types][native_types]
 (space format / index format) and additional Tarantool/SQL constraints (for reference):
