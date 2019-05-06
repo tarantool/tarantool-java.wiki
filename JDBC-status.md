@@ -95,7 +95,7 @@ Dev apps / Clients:
 | Connection          | 32/52    | 19/32 + 2/20   | 12/32 + 2/20   |                     |
 | DatabaseMetaData    | 176/176  | 52/176         | 20/176         |                     |
 | Driver              | 7/8      | 7/7 + 0/1      | 4/7 + 0/1      |                     |
-| DriverAction\*      | 1/1      | 0/1            | 0/1            |                     |
+| DriverAction\*      | 1/1      | 0/1            | 0/1            | [#174][#174]        |
 | NClob\*             | 13/13    | 0/13           | 0/13           | [#68][#68]; blocked |
 | ParameterMetaData   | 9/9      | 0/9            | 0/9            | [#173][#173]        |
 | PreparedStatement   | 34/58    | 27/34 + 4/24   | 12/34 + 0/24   |                     |
@@ -1171,6 +1171,7 @@ Dev apps / Clients:
 [#119]: https://github.com/tarantool/tarantool-java/issues/119
 [#120]: https://github.com/tarantool/tarantool-java/issues/120
 [#173]: https://github.com/tarantool/tarantool-java/issues/173
+[#174]: https://github.com/tarantool/tarantool-java/issues/174
 
 ## Data model
 
