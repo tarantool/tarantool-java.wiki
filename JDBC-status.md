@@ -7,30 +7,30 @@
   - [JDBC acceptance criteria](#jdbc-acceptance-criteria)
   - [API support](#api-support)
     - [`java.sql` package](#javasql-package)
+      - [`java.sql.Array` interface (optional)](#javasqlarray-interface-optional)
+      - [`java.sql.Blob` interface (optional)](#javasqlblob-interface-optional)
+      - [`java.sql.CallableStatement` interface (optional)](#javasqlcallablestatement-interface-optional)
+      - [`java.sql.Clob` interface (optional)](#javasqlclob-interface-optional)
+      - [`java.sql.Connection` interface](#javasqlconnection-interface)
+      - [`java.sql.DatabaseMetaData` interface](#javasqldatabasemetadata-interface)
+      - [`java.sql.Driver` interface](#javasqldriver-interface)
+      - [`java.sql.DriverAction` interface (optional)](#javasqldriveraction-interface-optional)
+      - [`java.sql.NClob` interface (optional)](#javasqlnclob-interface-optional)
+      - [`java.sql.ParameterMetaData` interface](#javasqlparametermetadata-interface)
+      - [`java.sql.PreparedStatement` interface](#javasqlpreparedstatement-interface)
+      - [`java.sql.Ref` interface (optional)](#javasqlref-interface-optional)
+      - [`java.sql.ResultSet` interface](#javasqlresultset-interface)
+      - [`java.sql.ResultSetMetaData` interface](#javasqlresultsetmetadata-interface)
+      - [`java.sql.RowId` interface (optional)](#javasqlrowid-interface-optional)
+      - [`java.sql.Savepoint` interface (optional)](#javasqlsavepoint-interface-optional)
+      - [`java.sql.SQLInput` interface (optional)](#javasqlsqlinput-interface-optional)
+      - [`java.sql.SQLOutput` interface (optional)](#javasqlsqloutput-interface-optional)
+      - [`java.sql.SQLXML` interface (optional)](#javasqlsqlxml-interface-optional)
+      - [`java.sql.Statement` interface](#javasqlstatement-interface)
+      - [`java.sql.Struct` interface (optional)](#javasqlstruct-interface-optional)
+      - [`java.sql.Wrapper` interface](#javasqlwrapper-interface)
     - [`javax.sql` package (optional)](#javaxsql-package-optional)
-    - [`java.sql.Array` interface (optional)](#javasqlarray-interface-optional)
-    - [`java.sql.Blob` interface (optional)](#javasqlblob-interface-optional)
-    - [`java.sql.CallableStatement` interface (optional)](#javasqlcallablestatement-interface-optional)
-    - [`java.sql.Clob` interface (optional)](#javasqlclob-interface-optional)
-    - [`java.sql.Connection` interface](#javasqlconnection-interface)
-    - [`java.sql.DatabaseMetaData` interface](#javasqldatabasemetadata-interface)
-    - [`java.sql.Driver` interface](#javasqldriver-interface)
-    - [`java.sql.DriverAction` interface (optional)](#javasqldriveraction-interface-optional)
-    - [`java.sql.NClob` interface (optional)](#javasqlnclob-interface-optional)
-    - [`java.sql.ParameterMetaData` interface](#javasqlparametermetadata-interface)
-    - [`java.sql.PreparedStatement` interface](#javasqlpreparedstatement-interface)
-    - [`java.sql.Ref` interface (optional)](#javasqlref-interface-optional)
-    - [`java.sql.ResultSet` interface](#javasqlresultset-interface)
-    - [`java.sql.ResultSetMetaData` interface](#javasqlresultsetmetadata-interface)
-    - [`java.sql.RowId` interface (optional)](#javasqlrowid-interface-optional)
-    - [`java.sql.Savepoint` interface (optional)](#javasqlsavepoint-interface-optional)
-    - [`java.sql.SQLInput` interface (optional)](#javasqlsqlinput-interface-optional)
-    - [`java.sql.SQLOutput` interface (optional)](#javasqlsqloutput-interface-optional)
-    - [`java.sql.SQLXML` interface (optional)](#javasqlsqlxml-interface-optional)
-    - [`java.sql.Statement` interface](#javasqlstatement-interface)
-    - [`java.sql.Struct` interface (optional)](#javasqlstruct-interface-optional)
-    - [`java.sql.Wrapper` interface](#javasqlwrapper-interface)
-    - [`javax.sql.DataSource` interface](#javaxsqldatasource-interface)
+      - [`javax.sql.DataSource` interface](#javaxsqldatasource-interface)
 - [Data model](#data-model)
 - [Links](#links)
 - [Notes](#notes)
@@ -111,18 +111,9 @@ Dev apps / Clients:
 | SQLXML\*            | 9/9      | 0/9            | 0/9            | [#69][#69]; blocked |
 | Statement           | 37/50    | 17/37 + 0/13   | 12/38 + 0/13   |                     |
 | Struct\*            | 3/3      | 0/3            | 0/3            | [#70][#70]; blocked |
-| Wrapper             | 14/16    | 12/14 + 0/2    | 12/14 + 0/2    | [#73][#73]          |
+| Wrapper             | 14/18    | 12/16 + 0/2    | 12/16 + 0/2    | [#175][#70]         |
 
-#### `javax.sql` package (optional)
-
-> NOTE: All interfaces in `javax.sql` are optional with an exception for `DataSource`
-> which is required to be implemented. All optional interfaces are skipped for now.
-
-| Interface  | Required | Supported | Covered   | Details      |
-| ---------- | -------- | --------- | --------- | ------------ |
-| DataSource | 6/7      | 0/6 + 0/1 | 0/6 + 0/1 | [#175][#175] |
-
-#### `java.sql.Array` interface (optional)
+##### `java.sql.Array` interface (optional)
 
 > NOTE: All methods on the `Array` interface must be fully implemented if the JDBC driver
 > supports the data type.
@@ -141,7 +132,7 @@ Dev apps / Clients:
 | getResultSet(long, int)                       | Yes       | No         | No       |         |
 | getResultSet(long, int, Map<String,Class<?>>) | Yes       | No         | No       |         |
 
-#### `java.sql.Blob` interface (optional)
+##### `java.sql.Blob` interface (optional)
 
 > NOTE: All methods on the `Blob` interface must be fully implemented if the JDBC driver
 > supports the data type.
@@ -160,7 +151,7 @@ Dev apps / Clients:
 | setBytes(long, byte[], int, int) | Yes       | No         | No       | No      |
 | truncate(long)                   | Yes       | No         | No       | No      |
 
-#### `java.sql.CallableStatement` interface (optional)
+##### `java.sql.CallableStatement` interface (optional)
 
 > NOTE: It must implement the `CallableStatement` interface if the method
 > `DatabaseMetaData.supportsStoredProcedures()` returns `true`
@@ -292,7 +283,7 @@ Dev apps / Clients:
 | setURL(String, URL)                           | No        | No         | No       |         |
 | wasNull()                                     | Yes       | No         | No       |         |
 
-#### `java.sql.Clob` interface (optional)
+##### `java.sql.Clob` interface (optional)
 
 > NOTE: All methods on the `Clob` interface must be fully implemented if the JDBC driver
 > supports the data type.
@@ -313,7 +304,7 @@ Dev apps / Clients:
 | setString(long, String, int, int) | Yes       | No         | No       |         |
 | truncate(long)                    | Yes       | No         | No       |         |
 
-#### `java.sql.Connection` interface
+##### `java.sql.Connection` interface
 
 > NOTE: \* is not required to implement the methods unless the driver supports the 
 > associated data type.
@@ -376,7 +367,7 @@ Dev apps / Clients:
 | setTransactionIsolation(int)            | Yes       | No         | No       | [#103][#103]; blocked         |
 | setTypeMap(Map<String,Class<?>>)        | No        | No         | No       |                               |
 
-#### `java.sql.DatabaseMetaData` interface
+##### `java.sql.DatabaseMetaData` interface
 
 | Method                                                     | Required? | Supported? | Covered? | Details                                             |
 | ---------------------------------------------------------- | --------- | ---------- | -------- | --------------------------------------------------- |
@@ -557,7 +548,7 @@ Dev apps / Clients:
 | usesLocalFilePerTable()                                    | Yes       | Yes        | No       |                                                     |
 | usesLocalFiles()                                           | Yes       | Yes        | No       |                                                     |
 
-#### `java.sql.Driver` interface
+##### `java.sql.Driver` interface
 
 > NOTE: \* implementation must contain a static initializer that will be called
 > when the driver is loaded and automatically register an instance of the driver.
@@ -573,7 +564,7 @@ Dev apps / Clients:
 | getPropertyInfo(String, Properties) | Yes       | Yes        | Yes      |         |
 | jdbcCompliant()                     | Yes       | Yes        | Yes      | false   |
 
-#### `java.sql.DriverAction` interface (optional)
+##### `java.sql.DriverAction` interface (optional)
 
 > NOTE: All methods on the `DriverAction` interface must be fully implemented if the JDBC driver
 > supports driver notifications.
@@ -582,7 +573,7 @@ Dev apps / Clients:
 | ------------ | --------- | ---------- | -------- | ------- |
 | deregister() | Yes       | No         | No       |         |
 
-#### `java.sql.NClob` interface (optional)
+##### `java.sql.NClob` interface (optional)
 
 > NOTE: All methods on the `NClob` interface must be fully implemented if the JDBC driver
 > supports the data type.
@@ -603,7 +594,7 @@ Dev apps / Clients:
 | setString(long, String, int, int) | Yes       | No         | No       |         |
 | truncate(long)                    | Yes       | No         | No       |         |
 
-#### `java.sql.ParameterMetaData` interface
+##### `java.sql.ParameterMetaData` interface
 
 | Method                     | Required? | Supported? | Covered? | Details |
 | -------------------------- | --------- | ---------- | -------- | ------- |
@@ -617,7 +608,7 @@ Dev apps / Clients:
 | isNullable(int)            | Yes       | No         | No       |         |
 | isSigned(int)              | Yes       | No         | No       |         |
 
-#### `java.sql.PreparedStatement` interface
+##### `java.sql.PreparedStatement` interface
 
 > NOTE: \* is not required to implement the methods unless the driver supports the 
 > associated data type.
@@ -683,7 +674,7 @@ Dev apps / Clients:
 | setURL(int, URL)                        | No\*      | Yes        | No       |                     |
 | setUnicodeStream(int, InputStream, int) | No        | Yes        | No       | length is ignored   |
 
-#### `java.sql.Ref` interface (optional)
+##### `java.sql.Ref` interface (optional)
 
 > NOTE: All methods on the `Ref` interface must be fully implemented if the JDBC driver
 > supports the data type.
@@ -695,7 +686,7 @@ Dev apps / Clients:
 | getObject(Map<String,Class<?>>) | Yes       | No         | No       |         |
 | setObject(Object)               | Yes       | No         | No       |         |
 
-#### `java.sql.ResultSet` interface
+##### `java.sql.ResultSet` interface
 
 > NOTE: \* is not required to implement the methods unless the driver supports the 
 > associated data type.
@@ -902,7 +893,7 @@ Dev apps / Clients:
 | updateTimestamp(int, Timestamp)               | No\*\*    | No         | No       |                    |
 | wasNull()                                     | Yes       | No         | No       |                    |
 
-#### `java.sql.ResultSetMetaData` interface
+##### `java.sql.ResultSetMetaData` interface
 
 | Method                    | Required? | Supported? | Covered? | Details |
 | ------------------------- | --------- | ---------- | -------- | ------- |
@@ -928,7 +919,7 @@ Dev apps / Clients:
 | isSigned(int)             | Yes       | No         | No       |         |
 | isWritable(int)           | Yes       | No         | No       |         |
 
-#### `java.sql.RowId` interface (optional)
+##### `java.sql.RowId` interface (optional)
 
 > NOTE: All methods on the `RowId` interface must be fully implemented if the JDBC driver
 > supports the data type.
@@ -940,7 +931,7 @@ Dev apps / Clients:
 | hashCode()     | Yes       | No         | No       |         |
 | toString()     | Yes       | No         | No       |         |
 
-#### `java.sql.Savepoint` interface (optional)
+##### `java.sql.Savepoint` interface (optional)
 
 > NOTE: It must implement the `Savepoint` interface if the method
 `DatabaseMetaData.supportsSavepoints()` returns `true`
@@ -950,7 +941,7 @@ Dev apps / Clients:
 | getSavepointId()   | Yes       | No         | No       |         |
 | getSavepointName() | Yes       | No         | No       |         |
 
-#### `java.sql.SQLInput` interface (optional)
+##### `java.sql.SQLInput` interface (optional)
 
 > `SQLInput` is optional interface, but if it's implemented then the implementation must
 > support all methods with the exception of optional methods marked `*` .
@@ -989,7 +980,7 @@ Dev apps / Clients:
 | readURL()             | No\*      | No         | No       |         |
 | wasNull()             | Yes       | No         | No       |         |
 
-#### `java.sql.SQLOutput` interface (optional)
+##### `java.sql.SQLOutput` interface (optional)
 
 > `SQLOutput` is optional interface, but if it's implemented then the implementation must
 > support all methods with the exception of optional methods marked `*` .
@@ -1028,7 +1019,7 @@ Dev apps / Clients:
 | writeTimestamp(Timestamp)      | Yes       | No         | No       |         |
 | writeURL(URL)                  | No\*      | No         | No       |         |
 
-#### `java.sql.SQLXML` interface (optional)
+##### `java.sql.SQLXML` interface (optional)
 
 > NOTE: All methods on the `SQLXML` interface must be fully implemented if the JDBC driver 
 > supports the data type.
@@ -1045,7 +1036,7 @@ Dev apps / Clients:
 | setResult(Class<T>)  | Yes       | No         | No       |         |
 | setString(String)    | Yes       | No         | No       |         |
 
-#### `java.sql.Statement` interface
+##### `java.sql.Statement` interface
 
 > NOTE: \* is not required to implement `execute(String sql, Statement.RETURN_GENERATED_KEYS)` 
 > and `executeUpdate(String sql, Statement.RETURN_GENERATED_KEYS)` unless the driver supports
@@ -1108,7 +1099,7 @@ Dev apps / Clients:
 | setPoolable(boolean)                 | Yes       | No         | No       |                    |
 | setQueryTimeout(int)                 | Yes       | No         | No       |                    |
 
-#### `java.sql.Struct` interface (optional)
+##### `java.sql.Struct` interface (optional)
 
 > NOTE: All methods on the `Struct` interface must be fully implemented if the JDBC driver 
 > supports the data type.
@@ -1119,7 +1110,7 @@ Dev apps / Clients:
 | getAttributes(Map<String,Class<?>>) | Yes       | No         | No       |         |
 | getSQLTypeName()                    | Yes       | No         | No       |         |
 
-#### `java.sql.Wrapper` interface
+##### `java.sql.Wrapper` interface
 
 > NOTE: Wrapper is extended by `CallableStatement`, `Connection`, `DatabaseMetaData`, `ParameterMetaData`,
 > `PreparedStatement`, `ResultSet`, `ResultSetMetaData`, and `Statement` interfaces and should be considered 
@@ -1148,7 +1139,16 @@ Dev apps / Clients:
 | DataSource.isWrapperFor(Class<?>)        | Yes       | No         | No       |         |
 | SataSource.unwrap(Class<T>)              | Yes       | No         | No       |         |
 
-#### `javax.sql.DataSource` interface
+#### `javax.sql` package (optional)
+
+> NOTE: All interfaces in `javax.sql` are optional with an exception for `DataSource`
+> which is required to be implemented. All optional interfaces are skipped for now.
+
+| Interface  | Required | Supported | Covered   | Details      |
+| ---------- | -------- | --------- | --------- | ------------ |
+| DataSource | 6/7      | 0/6 + 0/1 | 0/6 + 0/1 | [#175][#175] |
+
+##### `javax.sql.DataSource` interface
 
 | Method                        | Required? | Supported? | Covered? | Details |
 | ----------------------------- | --------- | ---------- | -------- | ------- |
@@ -1272,7 +1272,7 @@ Tarantool native types, msgpack and Lua types (for reference):
 [#3694]: https://github.com/tarantool/tarantool/issues/3694
 [#3650]: https://github.com/tarantool/tarantool/issues/3650
 [#3810]: https://github.com/tarantool/tarantool/issues/3810
-[j#45]: https://github.com/tarantool/tarantool-java/issues/45
+[#45]: https://github.com/tarantool/tarantool-java/issues/45
 
 ## Links
 
