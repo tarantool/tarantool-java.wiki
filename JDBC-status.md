@@ -97,7 +97,7 @@ Dev apps / Clients:
 | Driver              | 7/8      | 7/7 + 0/1      | 4/7 + 0/1      |                     |
 | DriverAction\*      | 1/1      | 0/1            | 0/1            |                     |
 | NClob\*             | 13/13    | 0/13           | 0/13           | [#68][#68]; blocked |
-| ParameterMetaData   | 9/9      | 0/9            | 0/9            |                     |
+| ParameterMetaData   | 9/9      | 0/9            | 0/9            | [#173][#173]        |
 | PreparedStatement   | 34/58    | 27/34 + 4/24   | 12/34 + 0/24   |                     |
 | Ref\*               | 4/4      | 0/4            | 0/4            |                     |
 | ResultSet           | 56/193   | 47/56 + 17/137 | 16/56 + 13/137 |                     |
@@ -1170,6 +1170,7 @@ Dev apps / Clients:
 [#118]: https://github.com/tarantool/tarantool-java/issues/118
 [#119]: https://github.com/tarantool/tarantool-java/issues/119
 [#120]: https://github.com/tarantool/tarantool-java/issues/120
+[#173]: https://github.com/tarantool/tarantool-java/issues/173
 
 ## Data model
 
