@@ -7,6 +7,7 @@
   - [JDBC acceptance criteria](#jdbc-acceptance-criteria)
   - [API support](#api-support)
     - [`java.sql` package](#javasql-package)
+    - [`javax.sql` package (optional)](#javaxsql-package-optional)
     - [`java.sql.Array` interface (optional)](#javasqlarray-interface-optional)
     - [`java.sql.Blob` interface (optional)](#javasqlblob-interface-optional)
     - [`java.sql.CallableStatement` interface (optional)](#javasqlcallablestatement-interface-optional)
@@ -29,6 +30,7 @@
     - [`java.sql.Statement` interface](#javasqlstatement-interface)
     - [`java.sql.Struct` interface (optional)](#javasqlstruct-interface-optional)
     - [`java.sql.Wrapper` interface](#javasqlwrapper-interface)
+    - [`javax.sql.DataSource` interface](#javaxsqldatasource-interface)
 - [Data model](#data-model)
 - [Links](#links)
 - [Notes](#notes)
@@ -110,6 +112,15 @@ Dev apps / Clients:
 | Statement           | 37/50    | 17/37 + 0/13   | 12/38 + 0/13   |                     |
 | Struct\*            | 3/3      | 0/3            | 0/3            | [#70][#70]; blocked |
 | Wrapper             | 14/16    | 12/14 + 0/2    | 12/14 + 0/2    | [#73][#73]          |
+
+#### `javax.sql` package (optional)
+
+> NOTE: All interfaces in `javax.sql` are optional with an exception for `DataSource`
+> which is required to be implemented. All optional interfaces are skipped for now.
+
+| Interface  | Required | Supported | Covered   | Details      |
+| ---------- | -------- | --------- | --------- | ------------ |
+| DataSource | 6/7      | 0/6 + 0/1 | 0/6 + 0/1 | [#175][#175] |
 
 #### `java.sql.Array` interface (optional)
 
@@ -1134,6 +1145,20 @@ Dev apps / Clients:
 | ResultSetMetaData.unwrap(Class<T>)       | Yes       | Yes        | Yes      |         |
 | Statement.isWrapperFor(Class<?>)         | Yes       | Yes        | Yes      |         |
 | Statement.unwrap(Class<T>)               | Yes       | Yes        | Yes      |         |
+| DataSource.isWrapperFor(Class<?>)        | Yes       | No         | No       |         |
+| SataSource.unwrap(Class<T>)              | Yes       | No         | No       |         |
+
+#### `javax.sql.DataSource` interface
+
+| Method                        | Required? | Supported? | Covered? | Details |
+| ----------------------------- | --------- | ---------- | -------- | ------- |
+| getConnection()               | Yes       | No         | No       |         |
+| getConnection(String, String) | Yes       | No         | No       |         |
+| getLogWriter()                | Yes       | No         | No       |         |
+| getLoginTimeout()             | Yes       | No         | No       |         |
+| getParentLogger()             | No        | No         | No       |         |
+| setLogWriter(PrintWriter out) | Yes       | No         | No       |         |
+| setLoginTimeout(int seconds)  | Yes       | No         | No       |         |
 
 [#63]: https://github.com/tarantool/tarantool-java/issues/63
 [#64]: https://github.com/tarantool/tarantool-java/issues/64
@@ -1172,6 +1197,7 @@ Dev apps / Clients:
 [#120]: https://github.com/tarantool/tarantool-java/issues/120
 [#173]: https://github.com/tarantool/tarantool-java/issues/173
 [#174]: https://github.com/tarantool/tarantool-java/issues/174
+[#175]: https://github.com/tarantool/tarantool-java/issues/175
 
 ## Data model
 
