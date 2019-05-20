@@ -96,7 +96,7 @@ See also:
 | SQLXML\*            | 9/9      | 0/9            | 0/9            | [#69][#69]; blocked   |
 | Statement           | 37/50    | 17/37 + 0/13   | 12/38 + 0/13   |                       |
 | Struct\*            | 3/3      | 0/3            | 0/3            | [#70][#70]; blocked   |
-| Wrapper             | 14/18    | 12/16 + 0/2    | 12/16 + 0/2    | [#175][#175]          |
+| Wrapper             | 16/18    | 12/16 + 0/2    | 12/16 + 0/2    | [#175][#175]          |
 
 ##### `java.sql.Array` interface (optional)
 
