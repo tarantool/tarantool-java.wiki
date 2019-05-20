@@ -66,7 +66,7 @@ Dev apps / Clients:
 | ResultSet           | 56       | 47        | 16      |                       |
 | ResultSetMetaData   | 21       | 3         | 3       |                       |
 | Statement           | 37       | 17        | 12      |                       |
-| Wrapper             | 14       | 12        | 12      |                       |
+| Wrapper             | 16       | 12        | 12      |                       |
 
 ##### `java.sql.Connection` interface
 
