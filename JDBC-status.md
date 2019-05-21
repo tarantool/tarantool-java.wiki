@@ -56,35 +56,35 @@ Dev apps / Clients:
 
 #### `java.sql` package
 
-| Interface           | Required | Supported | Covered | Details               |
-| ------------------- | -------- | --------- | ------- | --------------------- |
-| Connection          | 32       | 19        | 12      |                       |
-| DatabaseMetaData    | 176      | 52        | 20      |                       |
-| Driver              | 7        | 7         | 4       |                       |
-| ParameterMetaData   | 9        | 0         | 0       | [#173][#173]          |
-| PreparedStatement   | 34       | 27        | 12      |                       |
-| ResultSet           | 56       | 47        | 16      |                       |
-| ResultSetMetaData   | 21       | 3         | 3       |                       |
-| Statement           | 37       | 17        | 12      |                       |
-| Wrapper             | 16       | 12        | 12      |                       |
+| Interface         | Required | Supported | Covered | Details      |
+| ----------------- | -------- | --------- | ------- | ------------ |
+| Connection        | 32       | 19        | 12      |              |
+| DatabaseMetaData  | 176      | 52        | 20      |              |
+| Driver            | 7        | 7         | 4       |              |
+| ParameterMetaData | 9        | 0         | 0       | [#173][#173] |
+| PreparedStatement | 34       | 27        | 12      |              |
+| ResultSet         | 56       | 47        | 16      |              |
+| ResultSetMetaData | 21       | 3         | 3       |              |
+| Statement         | 37       | 17        | 12      |              |
+| Wrapper           | 16       | 12        | 12      |              |
 
 ##### `java.sql.Connection` interface
 
-| Method                                  | Milestone    | Details                      |
-| --------------------------------------- | ------------ | ---------------------------- |
-| abort(Executor)                         | MVP          | [#71][#71]                   |
-| getClientInfo()                         | MVP          | [#74][#74]                   |
-| getClientInfo(String)                   | MVP          | [#74][#74]                   |
-| nativeSQL(String)                       | MVP          | [#76][#76]                   |
-| setClientInfo(Properties)               | MVP          | [#74][#74]                   |
-| setClientInfo(String, String)           | MVP          | [#74][#74]                   |
-| commit()                                | transactions | [#63][#63]; blocked          |
-| getAutoCommit()                         | transactions | [#63][#63]; blocked          |
-| getTransactionIsolation()               | transactions | [#103][#103]; blocked        |
-| rollback()                              | transactions | [#63][#63]; blocked          |
-| setAutoCommit(boolean)                  | transactions | [#63][#63]; blocked          |
-| setReadOnly(boolean)                    | transactions | [#176][#176]; blocked        |
-| setTransactionIsolation(int)            | transactions | [#103][#103]; blocked        |
+| Method                        | Milestone    | Details               |
+| ----------------------------- | ------------ | --------------------- |
+| abort(Executor)               | MVP          | [#71][#71]            |
+| getClientInfo()               | MVP          | [#74][#74]            |
+| getClientInfo(String)         | MVP          | [#74][#74]            |
+| nativeSQL(String)             | MVP          | [#76][#76]            |
+| setClientInfo(Properties)     | MVP          | [#74][#74]            |
+| setClientInfo(String, String) | MVP          | [#74][#74]            |
+| commit()                      | transactions | [#63][#63]; blocked   |
+| getAutoCommit()               | transactions | [#63][#63]; blocked   |
+| getTransactionIsolation()     | transactions | [#103][#103]; blocked |
+| rollback()                    | transactions | [#63][#63]; blocked   |
+| setAutoCommit(boolean)        | transactions | [#63][#63]; blocked   |
+| setReadOnly(boolean)          | transactions | [#176][#176]; blocked |
+| setTransactionIsolation(int)  | transactions | [#103][#103]; blocked |
 
 ##### `java.sql.DatabaseMetaData` interface
 
@@ -231,30 +231,30 @@ Dev apps / Clients:
 
 ##### `java.sql.PreparedStatement` interface
 
-| Method                                  | Milestone    | Details             |
-| --------------------------------------- | ------------ | ------------------- |
-| addBatch()                              | MVP          | [#62][#62]          |
-| getParameterMetaData()                  | transactions | [#173][#173]        |
-| setAsciiStream(int, InputStream, long)  |              |                     |
-| setBinaryStream(int, InputStream, long) |              |                     |
-| setCharacterStream(int, Reader, int)    |              |                     |
-| setCharacterStream(int, Reader, long)   |              |                     |
-| setObject(int, Object, SQLType)         |              |                     |
-| setObject(int, Object, SQLType, int)    |              |                     |
+| Method                                  | Milestone    | Details      |
+| --------------------------------------- | ------------ | ------------ |
+| addBatch()                              | MVP          | [#62][#62]   |
+| getParameterMetaData()                  | transactions | [#173][#173] |
+| setAsciiStream(int, InputStream, long)  |              |              |
+| setBinaryStream(int, InputStream, long) |              |              |
+| setCharacterStream(int, Reader, int)    |              |              |
+| setCharacterStream(int, Reader, long)   |              |              |
+| setObject(int, Object, SQLType)         |              |              |
+| setObject(int, Object, SQLType, int)    |              |              |
 
 ##### `java.sql.ResultSet` interface
 
-| Method                                        | Milestone    | Details             |
-| --------------------------------------------- | ------------ | ------------------- |
-| wasNull()                                     | MVP          | [#179][#179]        |
-| getDate(String, Calendar)                     | transactions | [#91][#91]; blocked |
-| getDate(int, Calendar)                        | transactions | [#91][#91]; blocked |
-| getTime(String, Calendar)                     | transactions | [#91][#91]; blocked |
-| getTime(int, Calendar)                        | transactions | [#91][#91]; blocked |
-| getTimestamp(String, Calendar)                | transactions | [#91][#91]; blocked |
-| getTimestamp(int, Calendar)                   | transactions | [#91][#91]; blocked |
-| setFetchSize(int)                             | transactions | [#178][#178]        |
-| getFetchSize()                                | transactions | [#178][#178]        |
+| Method                         | Milestone    | Details             |
+| ------------------------------ | ------------ | ------------------- |
+| wasNull()                      | MVP          | [#179][#179]        |
+| getDate(String, Calendar)      | transactions | [#91][#91]; blocked |
+| getDate(int, Calendar)         | transactions | [#91][#91]; blocked |
+| getTime(String, Calendar)      | transactions | [#91][#91]; blocked |
+| getTime(int, Calendar)         | transactions | [#91][#91]; blocked |
+| getTimestamp(String, Calendar) | transactions | [#91][#91]; blocked |
+| getTimestamp(int, Calendar)    | transactions | [#91][#91]; blocked |
+| setFetchSize(int)              | transactions | [#178][#178]        |
+| getFetchSize()                 | transactions | [#178][#178]        |
 
 ##### `java.sql.ResultSetMetaData` interface
 
@@ -281,28 +281,28 @@ Dev apps / Clients:
 
 ##### `java.sql.Statement` interface
 
-| Method                               | Milestone    | Details            |
-| ------------------------------------ | ------------ | ------------------ |
-| addBatch(String)                     | MVP          | [#62][#62]         |
-| clearBatch()                         | MVP          | [#62][#62]         |
-| executeBatch()                       | MVP          | [#62][#62]         |
-| closeOnCompletion()                  | MVP          | [#180][#180]       |
-| isCloseOnCompletion()                | MVP          | [#180][#180]       |
-| isPoolable()                         | MVP          | [#181][#181]       |
-| setPoolable(boolean)                 | MVP          | [#181][#181]       |
-| getMoreResults()                     | MVP          | [#182][#182]       |
-| executeLargeBatch()                  |              |                    |
-| executeLargeUpdate(String)           |              |                    |
-| getLargeMaxRows()                    |              |                    |
-| getLargeUpdateCount()                |              |                    |
-| getMaxFieldSize()                    |              |                    |
-| getQueryTimeout()                    |              |                    |
-| setEscapeProcessing(boolean)         |              |                    |
-| setLargeMaxRows(long)                |              |                    |
-| setMaxFieldSize(int)                 |              |                    |
-| setQueryTimeout(int)                 |              |                    |
-| getFetchSize()                       | transactions | [#178][#178]       |
-| setFetchSize(int)                    | transactions | [#178][#178]       |
+| Method                       | Milestone    | Details      |
+| ---------------------------- | ------------ | ------------ |
+| addBatch(String)             | MVP          | [#62][#62]   |
+| clearBatch()                 | MVP          | [#62][#62]   |
+| executeBatch()               | MVP          | [#62][#62]   |
+| closeOnCompletion()          | MVP          | [#180][#180] |
+| isCloseOnCompletion()        | MVP          | [#180][#180] |
+| isPoolable()                 | MVP          | [#181][#181] |
+| setPoolable(boolean)         | MVP          | [#181][#181] |
+| getMoreResults()             | MVP          | [#182][#182] |
+| executeLargeBatch()          | -            | enough       |
+| executeLargeUpdate(String)   | -            | enough       |
+| getLargeMaxRows()            | -            | enough       |
+| getLargeUpdateCount()        | -            | enough       |
+| getMaxFieldSize()            | MVP          | [#189][#189] |
+| getQueryTimeout()            | MVP          | [#155][#155] |
+| setEscapeProcessing(boolean) |              |              |
+| setLargeMaxRows(long)        | -            | enough       |
+| setMaxFieldSize(int)         | MVP          | [#189][#189] |
+| setQueryTimeout(int)         | MVP          | [#155][#155] |
+| getFetchSize()               | transactions | [#178][#178] |
+| setFetchSize(int)            | transactions | [#178][#178] |
 
 ##### `java.sql.Wrapper` interface
 
@@ -360,6 +360,7 @@ Dev apps / Clients:
 [#180]: https://github.com/tarantool/tarantool-java/issues/180
 [#181]: https://github.com/tarantool/tarantool-java/issues/181
 [#182]: https://github.com/tarantool/tarantool-java/issues/182
+[#182]: https://github.com/tarantool/tarantool-java/issues/189
 
 ## Data model
 
