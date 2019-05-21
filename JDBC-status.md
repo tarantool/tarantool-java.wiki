@@ -65,7 +65,7 @@ Dev apps / Clients:
 | PreparedStatement | 34       | 27        | 12      |              |
 | ResultSet         | 56       | 47        | 16      |              |
 | ResultSetMetaData | 21       | 3         | 3       |              |
-| Statement         | 37       | 17        | 12      |              |
+| Statement         | 37       | 22        | 12      |              |
 | Wrapper           | 16       | 12        | 12      |              |
 
 ##### `java.sql.Connection` interface
@@ -235,12 +235,12 @@ Dev apps / Clients:
 | --------------------------------------- | ------------ | ------------ |
 | addBatch()                              | MVP          | [#62][#62]   |
 | getParameterMetaData()                  | transactions | [#173][#173] |
-| setAsciiStream(int, InputStream, long)  |              |              |
-| setBinaryStream(int, InputStream, long) |              |              |
-| setCharacterStream(int, Reader, int)    |              |              |
-| setCharacterStream(int, Reader, long)   |              |              |
-| setObject(int, Object, SQLType)         |              |              |
-| setObject(int, Object, SQLType, int)    |              |              |
+| setAsciiStream(int, InputStream, long)  | MVP          | [#190][#190]  |
+| setBinaryStream(int, InputStream, long) | MVP          | [#190][#190]  |
+| setCharacterStream(int, Reader, int)    | MVP          | [#190][#190]  |
+| setCharacterStream(int, Reader, long)   | MVP          | [#190][#190]  |
+| setObject(int, Object, SQLType)         | MVP          | [#92][#92]   |
+| setObject(int, Object, SQLType, int)    | MVP          | [#92][#92]   |
 
 ##### `java.sql.ResultSet` interface
 
@@ -260,24 +260,24 @@ Dev apps / Clients:
 
 | Method                    | Milestone | Details |
 | ------------------------- | --------- | ------- |
-| getCatalogName(int)       |           |         |
-| getColumnClassName(int)   |           |         |
-| getColumnDisplaySize(int) |           |         |
-| getColumnType(int)        |           |         |
-| getColumnTypeName(int)    |           |         |
-| getPrecision(int)         |           |         |
-| getScale(int)             |           |         |
-| getSchemaName(int)        |           |         |
-| getTableName(int)         |           |         |
-| isAutoIncrement(int)      |           |         |
-| isCaseSensitive(int)      |           |         |
-| isCurrency(int)           |           |         |
-| isDefinitelyWritable(int) |           |         |
-| isNullable(int)           |           |         |
-| isReadOnly(int)           |           |         |
-| isSearchable(int)         |           |         |
-| isSigned(int)             |           |         |
-| isWritable(int)           |           |         |
+| getCatalogName(int)       | metadata  |         |
+| getColumnClassName(int)   | metadata  |         |
+| getColumnDisplaySize(int) | metadata  |         |
+| getColumnType(int)        | metadata  |         |
+| getColumnTypeName(int)    | metadata  |         |
+| getPrecision(int)         | metadata  |         |
+| getScale(int)             | metadata  |         |
+| getSchemaName(int)        | metadata  |         |
+| getTableName(int)         | metadata  |         |
+| isAutoIncrement(int)      | metadata  |         |
+| isCaseSensitive(int)      | metadata  |         |
+| isCurrency(int)           | metadata  |         |
+| isDefinitelyWritable(int) | metadata  |         |
+| isNullable(int)           | metadata  |         |
+| isReadOnly(int)           | metadata  |         |
+| isSearchable(int)         | metadata  |         |
+| isSigned(int)             | metadata  |         |
+| isWritable(int)           | metadata  |         |
 
 ##### `java.sql.Statement` interface
 
@@ -291,14 +291,9 @@ Dev apps / Clients:
 | isPoolable()                 | MVP          | [#181][#181] |
 | setPoolable(boolean)         | MVP          | [#181][#181] |
 | getMoreResults()             | MVP          | [#182][#182] |
-| executeLargeBatch()          | -            | enough       |
-| executeLargeUpdate(String)   | -            | enough       |
-| getLargeMaxRows()            | -            | enough       |
-| getLargeUpdateCount()        | -            | enough       |
 | getMaxFieldSize()            | MVP          | [#189][#189] |
 | getQueryTimeout()            | MVP          | [#155][#155] |
-| setEscapeProcessing(boolean) |              |              |
-| setLargeMaxRows(long)        | -            | enough       |
+| setEscapeProcessing(boolean) | ?            | ?            |
 | setMaxFieldSize(int)         | MVP          | [#189][#189] |
 | setQueryTimeout(int)         | MVP          | [#155][#155] |
 | getFetchSize()               | transactions | [#178][#178] |
@@ -333,6 +328,7 @@ Dev apps / Clients:
 [#85]: https://github.com/tarantool/tarantool-java/issues/85
 [#86]: https://github.com/tarantool/tarantool-java/issues/86
 [#91]: https://github.com/tarantool/tarantool-java/issues/91
+[#92]: https://github.com/tarantool/tarantool-java/issues/92
 [#103]: https://github.com/tarantool/tarantool-java/issues/103
 [#104]: https://github.com/tarantool/tarantool-java/issues/104
 [#105]: https://github.com/tarantool/tarantool-java/issues/105
@@ -362,6 +358,7 @@ Dev apps / Clients:
 [#181]: https://github.com/tarantool/tarantool-java/issues/181
 [#182]: https://github.com/tarantool/tarantool-java/issues/182
 [#189]: https://github.com/tarantool/tarantool-java/issues/189
+[#190]: https://github.com/tarantool/tarantool-java/issues/190
 
 ## Data model
 
