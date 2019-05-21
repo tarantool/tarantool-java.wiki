@@ -235,10 +235,10 @@ Dev apps / Clients:
 | --------------------------------------- | ------------ | ------------ |
 | addBatch()                              | MVP          | [#62][#62]   |
 | getParameterMetaData()                  | transactions | [#173][#173] |
-| setAsciiStream(int, InputStream, long)  | MVP          | [#190][#190]  |
-| setBinaryStream(int, InputStream, long) | MVP          | [#190][#190]  |
-| setCharacterStream(int, Reader, int)    | MVP          | [#190][#190]  |
-| setCharacterStream(int, Reader, long)   | MVP          | [#190][#190]  |
+| setAsciiStream(int, InputStream, long)  | MVP          | [#190][#190] |
+| setBinaryStream(int, InputStream, long) | MVP          | [#190][#190] |
+| setCharacterStream(int, Reader, int)    | MVP          | [#190][#190] |
+| setCharacterStream(int, Reader, long)   | MVP          | [#190][#190] |
 | setObject(int, Object, SQLType)         | MVP          | [#92][#92]   |
 | setObject(int, Object, SQLType, int)    | MVP          | [#92][#92]   |
 
