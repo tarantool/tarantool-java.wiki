@@ -360,7 +360,7 @@ Dev apps / Clients:
 [#180]: https://github.com/tarantool/tarantool-java/issues/180
 [#181]: https://github.com/tarantool/tarantool-java/issues/181
 [#182]: https://github.com/tarantool/tarantool-java/issues/182
-[#182]: https://github.com/tarantool/tarantool-java/issues/189
+[#189]: https://github.com/tarantool/tarantool-java/issues/189
 
 ## Data model
 
