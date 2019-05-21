@@ -306,12 +306,12 @@ Dev apps / Clients:
 
 ##### `java.sql.Wrapper` interface
 
-| Method                                   | Milestone | Details      |
-| ---------------------------------------- | --------- | ------------ |
-| DataSource.isWrapperFor(Class<?>)        | MVP       | [#175][#175] |
-| DataSource.unwrap(Class<T>)              | MVP       | [#175][#175] |
-| ParameterMetaData.isWrapperFor(Class<?>) |           |              |
-| ParameterMetaData.unwrap(Class<T>)       |           |              |
+| Method                                   | Milestone    | Details      |
+| ---------------------------------------- | ------------ | ------------ |
+| DataSource.isWrapperFor(Class<?>)        | MVP          | [#175][#175] |
+| DataSource.unwrap(Class<T>)              | MVP          | [#175][#175] |
+| ParameterMetaData.isWrapperFor(Class<?>) | transactions | [#173][#173] |
+| ParameterMetaData.unwrap(Class<T>)       | transactions | [#173][#173] |
 
 [#62]: https://github.com/tarantool/tarantool-java/issues/62
 [#63]: https://github.com/tarantool/tarantool-java/issues/63
