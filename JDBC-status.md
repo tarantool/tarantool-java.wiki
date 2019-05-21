@@ -350,6 +350,7 @@ Dev apps / Clients:
 [#118]: https://github.com/tarantool/tarantool-java/issues/118
 [#119]: https://github.com/tarantool/tarantool-java/issues/119
 [#120]: https://github.com/tarantool/tarantool-java/issues/120
+[#155]: https://github.com/tarantool/tarantool-java/issues/155
 [#173]: https://github.com/tarantool/tarantool-java/issues/173
 [#174]: https://github.com/tarantool/tarantool-java/issues/174
 [#175]: https://github.com/tarantool/tarantool-java/issues/175
