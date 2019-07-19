@@ -58,15 +58,15 @@ Dev apps / Clients:
 
 | Interface         | Required | Supported | Covered | Details      |
 | ----------------- | -------- | --------- | ------- | ------------ |
-| Connection        | 32       | 19        | 12      |              |
+| Connection        | 32       | 23        | 16      |              |
 | DatabaseMetaData  | 176      | 52        | 20      |              |
 | Driver            | 7        | 7         | 4       |              |
 | ParameterMetaData | 9        | 0         | 0       | [#173][#173] |
 | PreparedStatement | 34       | 27        | 12      |              |
 | ResultSet         | 56       | 47        | 16      |              |
 | ResultSetMetaData | 21       | 3         | 3       |              |
-| Statement         | 37       | 22        | 12      |              |
-| Wrapper           | 16       | 12        | 12      |              |
+| Statement         | 37       | 25        | 15      |              |
+| Wrapper           | 16       | 14        | 14      |              |
 
 ##### `java.sql.Connection` interface
 
@@ -281,14 +281,11 @@ Dev apps / Clients:
 | addBatch(String)             | MVP          | [#62][#62]   |
 | clearBatch()                 | MVP          | [#62][#62]   |
 | executeBatch()               | MVP          | [#62][#62]   |
-| closeOnCompletion()          | MVP          | [#180][#180] |
-| isCloseOnCompletion()        | MVP          | [#180][#180] |
 | isPoolable()                 | MVP          | [#181][#181] |
 | setPoolable(boolean)         | MVP          | [#181][#181] |
-| getMoreResults()             | MVP          | [#182][#182] |
 | getMaxFieldSize()            | MVP          | [#189][#189] |
 | getQueryTimeout()            | MVP          | [#155][#155] |
-| setEscapeProcessing(boolean) | ?            | ?            |
+| setEscapeProcessing(boolean) | MVP          | ?            |
 | setMaxFieldSize(int)         | MVP          | [#189][#189] |
 | setQueryTimeout(int)         | MVP          | [#155][#155] |
 | getFetchSize()               | transactions | [#178][#178] |
@@ -298,8 +295,6 @@ Dev apps / Clients:
 
 | Method                                   | Milestone    | Details      |
 | ---------------------------------------- | ------------ | ------------ |
-| DataSource.isWrapperFor(Class<?>)        | MVP          | [#175][#175] |
-| DataSource.unwrap(Class<T>)              | MVP          | [#175][#175] |
 | ParameterMetaData.isWrapperFor(Class<?>) | transactions | [#173][#173] |
 | ParameterMetaData.unwrap(Class<T>)       | transactions | [#173][#173] |
 
