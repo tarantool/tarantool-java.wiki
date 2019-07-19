@@ -73,8 +73,6 @@ Dev apps / Clients:
 | Method                        | Milestone    | Details               |
 | ----------------------------- | ------------ | --------------------- |
 | abort(Executor)               | MVP          | [#71][#71]            |
-| getClientInfo()               | MVP          | [#74][#74]            |
-| getClientInfo(String)         | MVP          | [#74][#74]            |
 | nativeSQL(String)             | MVP          | [#76][#76]            |
 | setClientInfo(Properties)     | MVP          | [#74][#74]            |
 | setClientInfo(String, String) | MVP          | [#74][#74]            |
