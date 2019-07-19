@@ -242,7 +242,6 @@ Dev apps / Clients:
 
 | Method                         | Milestone    | Details             |
 | ------------------------------ | ------------ | ------------------- |
-| wasNull()                      | MVP          | [#179][#179]        |
 | getDate(String, Calendar)      | transactions | [#91][#91]; blocked |
 | getDate(int, Calendar)         | transactions | [#91][#91]; blocked |
 | getTime(String, Calendar)      | transactions | [#91][#91]; blocked |
