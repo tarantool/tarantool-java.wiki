@@ -74,8 +74,6 @@ Dev apps / Clients:
 | ----------------------------- | ------------ | --------------------- |
 | abort(Executor)               | MVP          | [#71][#71]            |
 | nativeSQL(String)             | MVP          | [#76][#76]            |
-| setClientInfo(Properties)     | MVP          | [#74][#74]            |
-| setClientInfo(String, String) | MVP          | [#74][#74]            |
 | commit()                      | transactions | [#63][#63]; blocked   |
 | getAutoCommit()               | transactions | [#63][#63]; blocked   |
 | getTransactionIsolation()     | transactions | [#103][#103]; blocked |
