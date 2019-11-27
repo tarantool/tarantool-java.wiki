@@ -50,7 +50,7 @@ Write your credentials to ~/.m2/settings.xml:
 ```
 
 Ask Dmitry Grytsovets or Alexander Turenko to create an issue to give you
-necessary accesses. Wain until the accesses will be approved and granted.
+necessary accesses. Wait until the accesses will be approved and granted.
 
 Choose a version for the a new release with [semantic versioning][4] in mind:
 
