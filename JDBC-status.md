@@ -51,6 +51,7 @@ Dev apps / Clients:
 - [LibreOffice Database](https://help.libreoffice.org/Common/JDBC_Connection)
 - [Squirrel SQL Client](http://squirrel-sql.sourceforge.net/index.php?page=screenshots)
 - [SQL Workbench/J](http://www.sql-workbench.eu/getting-started.html)
+- [DBeaver](https://dbeaver.io/)
 
 ### Near API support tasks
 
